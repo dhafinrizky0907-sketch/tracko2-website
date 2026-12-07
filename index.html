@@ -2,47 +2,13 @@
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#103f35"><meta name="description" content="Kenali jejak lingkungan AI. Belajar tentang karbon, air, dan energi, lalu jelajahi estimasinya bersama TraCkO2."><title>TraCkO2 — Kenali jejak digitalmu</title><script type="module" src="/src/main.js"></script></head>
 <body data-page="home"><!-- site:icons --><!-- site:header -->
 <main id="main">
-  <section class="welcome-hero" aria-labelledby="welcome-heading">
-    <img class="welcome-photo" src="/assets/images/emissions-hero-current.webp" alt="Cerobong industri dengan kepulan asap dan jaringan pipa" width="1920" height="1280" fetchpriority="high">
-    <div class="container welcome-layout">
-      <div class="welcome-copy">
-        <h1 id="welcome-heading" data-i18n-ignore>Tra<span class="welcome-brand-slate">C</span>k<span class="welcome-brand-slate">O₂</span></h1>
-        <p class="welcome-question">AI juga punya <span>jejak <mark class="welcome-highlight">karbon?</mark></span></p>
-        <p class="welcome-description">Di balik jawaban AI, ada komputasi yang membutuhkan listrik. Bersama TraCkO2, pahami prosesnya dan cari tahu estimasi jejak karbon dari aktivitas AI-mu.</p>
-        <div class="button-row"><a class="button" href="#carbsculator">Cari tahu jejak karbonmu <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a><a class="button button-quiet" href="#jejak-ai">Jelajahi proses AI <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg></a></div>
-      </div>
-      <!-- site:hero-app-preview -->
-    </div>
-  </section>
-  <section class="section container home-services" id="layanan" aria-labelledby="services-title">
-    <div class="section-heading"><div><h2 id="services-title">Jelajahi Layanan</h2></div></div>
-    <div class="home-service-grid" tabindex="0" role="region" aria-label="Pilihan layanan TraCkO2">
-      <a class="home-service" href="#jejak-ai"><span class="home-service-art"><img src="/assets/images/services/notebook.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></span><h3>Edukasi</h3></a>
-      <a class="home-service" href="#carbsculator"><span class="home-service-art"><img src="/assets/images/services/calculator.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></span><h3>CarbsCulator</h3></a>
-      <a class="home-service" href="./game.html"><span class="home-service-art"><img src="/assets/images/services/puzzle.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></span><h3>Games</h3></a>
-      <a class="home-service team-service" href="#tentang"><span class="home-service-art home-service-team"><img src="/assets/images/services/girl.webp" alt="" width="320" height="320" loading="lazy" decoding="async"><img src="/assets/images/services/boy.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></span><h3>About Team</h3></a>
-    </div>
-    <p class="home-services-hint">Geser untuk menjelajah <span aria-hidden="true">→</span></p>
-  </section>
+  <!-- Bagian halaman Home disimpan sebagai komponen terpisah di src/components/home-*.html. -->
+  <!-- site:home-hero -->
+  <!-- site:home-services -->
   <!-- site:journey -->
   <!-- site:education-preview -->
-  <section class="home-calculator" id="carbsculator" aria-labelledby="home-calculator-heading">
-    <div class="container">
-      <div class="home-calculator-intro"><div><h2 id="home-calculator-heading">CarbsCulator</h2></div></div>
-      <!-- site:calculator-trial -->
-      <div class="home-calculator-method"><span>Estimasi pembelajaran menggunakan parameter hasil riset TraCkO2.</span><a href="./kalkulator.html#metode">Lihat cara hitung &amp; parameter</a></div>
-    </div>
-  </section>
-  <section class="mission-home container" aria-labelledby="home-games-heading">
-    <div class="section-heading"><h2 id="home-games-heading">Games</h2></div>
-    <a class="mission-preview" href="./game.html">
-      <div class="mission-preview-copy"><h3>Seberapa dekat<br><span>tebakanmu?</span></h3><p class="mission-preview-description">Bandingkan energi, pilih cara yang tepat, dan tebak estimasi air di balik AI.</p><span class="mission-preview-link">Pilih game <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span></div>
-      <div class="mission-preview-games">
-        <div class="mission-mini-game mission-mini-energy"><div class="mission-mini-art" aria-hidden="true"><div class="art-energy"><span class="art-tile"><svg class="icon"><use href="#i-image"></use></svg></span><span class="art-vs">↔</span><span class="art-tile"><svg class="icon"><use href="#i-bulb"></use></svg></span><i class="art-meter"></i><i class="art-meter short"></i></div></div><span class="mission-mini-title">Tebak Energinya</span></div>
-        <div class="mission-mini-game mission-mini-choice"><div class="mission-mini-art" aria-hidden="true"><div class="art-choice"><div class="art-sheet"><i></i><i></i><i></i><span><svg class="icon"><use href="#i-check"></use></svg></span></div><svg class="art-bulb icon"><use href="#i-bulb"></use></svg></div></div><span class="mission-mini-title">Pilih Cara yang Tepat</span></div>
-        <div class="mission-mini-game mission-mini-water"><div class="mission-mini-art" aria-hidden="true"><div class="art-water"><div class="play-bottle mini"><div class="bottle-fill"></div><span>500 mL</span></div><svg class="icon"><use href="#i-drop"></use></svg></div></div><span class="mission-mini-title">Isi Botolnya</span></div>
-      </div>
-    </a>
-  </section>
+  <!-- site:home-calculator -->
+  <!-- site:home-games -->
+  <!-- About Team memiliki markup tersendiri di src/components/team.html. -->
   <!-- site:team -->
 </main><!-- site:footer --></body></html>
