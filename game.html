@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#103f35">
-  <meta name="description" content="Tiga game solo tentang energi, pilihan penggunaan AI, dan estimasi air dengan hasil setiap ronde.">
+  <meta name="description" content="Tiga game edukasi dan simulasi 2D interaktif untuk menjelajahi energi, air, dan emisi AI.">
   <title>Misi Jejak AI — TraCkO2</title>
   <script type="module" src="/src/main.js"></script>
 </head>
@@ -28,7 +28,58 @@
             <div class="play-game-copy"><h2><button class="play-start" type="button" @click="start(game.id)" :aria-describedby="'game-premise-' + game.id" x-text="$t(game.name)"></button></h2><p :id="'game-premise-' + game.id" x-text="$t(game.premise)"></p></div>
           </article>
         </template>
+        <article class="play-game play-game-simulation">
+          <a class="simulation-card-link" href="#simulasi" aria-label="Buka simulasi 2D Jaga Pusat Data">
+            <div class="play-art" aria-hidden="true"><div class="simulation-card-art"><span class="simulation-card-sun"></span><span class="simulation-card-cloud"></span><span class="simulation-card-building"><i></i><i></i><i></i></span><span class="simulation-card-panel"></span><span class="simulation-card-turbine"></span></div></div>
+            <div class="play-game-copy"><span class="simulation-eyebrow" x-text="$t('SIMULASI 2D')"></span><h2 x-text="$t('Jaga Pusat Data')"></h2><p x-text="$t('Atur energi bersih, beban AI, dan pendinginan dalam mini game interaktif.')"></p><span class="simulation-card-action" x-text="$t('Buka simulasi') + ' →'"></span></div>
+          </a>
+        </article>
       </div>
+    </section>
+    <section id="simulasi" class="footprint-simulation" x-data="footprintSimulation" x-init="mount($el)" x-show="phase === 'hub'" aria-labelledby="simulation-title">
+      <header class="simulation-heading">
+        <div>
+          <span class="simulation-eyebrow" x-text="$t('SIMULASI 2D · TANPA TIMER')"></span>
+          <h2 id="simulation-title" x-text="$t('Jaga Pusat Data')"></h2>
+          <p x-text="$t('Atur beban AI, energi bersih, dan pendinginan. Cari titik seimbang antara energi, air, dan emisi.')"></p>
+        </div>
+        <div class="simulation-status" aria-live="polite"><span class="simulation-status-dot"></span><span x-text="result ? $t('Simulasi selesai') : $t('Siap dimainkan')"></span></div>
+      </header>
+      <div class="simulation-board">
+        <div class="simulation-world">
+          <canvas x-ref="scene" role="img" :aria-label="$t('Animasi 2D pusat data dengan panel surya, turbin angin, dan indikator air')"></canvas>
+          <div class="simulation-world-caption"><span><i class="sim-key sim-key-energy"></i><span x-text="$t('Energi')"></span></span><span><i class="sim-key sim-key-water"></i><span x-text="$t('Air')"></span></span><span><i class="sim-key sim-key-emission"></i><span x-text="$t('Emisi')"></span></span></div>
+        </div>
+        <div class="simulation-controls">
+          <div class="simulation-control">
+            <label for="sim-demand"><span x-text="$t('Beban AI')"></span><strong><span x-text="demand"></span><small> / 100</small></strong></label>
+            <input id="sim-demand" type="range" min="15" max="100" step="5" x-model.number="demand" @input="draw()" :aria-valuetext="$t('{value} dari 100 unit', {value: demand})">
+            <p x-text="$t('Jumlah aktivitas AI yang diproses pusat data.')"></p>
+          </div>
+          <div class="simulation-control">
+            <label for="sim-renewable"><span x-text="$t('Energi bersih')"></span><strong><span x-text="renewable"></span><small>%</small></strong></label>
+            <input id="sim-renewable" type="range" min="0" max="100" step="5" x-model.number="renewable" @input="draw()" :aria-valuetext="$t('{value} persen', {value: renewable})">
+            <p x-text="$t('Porsi listrik dari sumber rendah karbon dalam skenario.')"></p>
+          </div>
+          <div class="simulation-control">
+            <label for="sim-cooling"><span x-text="$t('Strategi pendinginan')"></span><strong><span x-text="cooling < 50 ? $t('Hemat air') : $t('Hemat listrik')"></span></strong></label>
+            <input id="sim-cooling" type="range" min="0" max="100" step="5" x-model.number="cooling" @input="draw()" :aria-valuetext="cooling < 50 ? $t('Lebih hemat air') : $t('Lebih hemat listrik')">
+            <div class="simulation-range-ends"><span x-text="$t('Hemat air')"></span><span x-text="$t('Hemat listrik')"></span></div>
+          </div>
+          <div class="simulation-actions">
+            <button class="button simulation-run" type="button" @click="run()"><span x-text="$t('Jalankan simulasi')"></span><span aria-hidden="true">→</span></button>
+            <button class="simulation-reset" type="button" @click="balance()" x-text="$t('Coba pengaturan seimbang')"></button>
+          </div>
+        </div>
+      </div>
+      <div class="simulation-results" x-show="result" x-cloak aria-live="polite">
+        <div class="simulation-result-lead"><span class="simulation-eyebrow" x-text="$t('HASIL SKENARIO')"></span><strong x-text="$t(result?.rating || '')"></strong><p x-text="$t('Coba ubah kontrolnya untuk membandingkan kompromi yang berbeda.')"></p></div>
+        <div class="simulation-meter"><span class="simulation-meter-icon sim-meter-energy">⚡</span><span x-text="$t('Indeks energi')"></span><strong x-text="result?.energy"></strong></div>
+        <div class="simulation-meter"><span class="simulation-meter-icon sim-meter-water">◌</span><span x-text="$t('Indeks air')"></span><strong x-text="result?.water"></strong></div>
+        <div class="simulation-meter"><span class="simulation-meter-icon sim-meter-carbon">↗</span><span x-text="$t('Indeks emisi')"></span><strong x-text="result?.emissions"></strong></div>
+        <div class="simulation-score"><span x-text="$t('Indeks keseimbangan')"></span><strong><span x-text="result?.score"></span><small> / 100</small></strong></div>
+      </div>
+      <p class="simulation-footnote" x-text="$t('Semua angka adalah indeks untuk belajar, bukan pengukuran pusat data atau klaim penghematan nyata.')"></p>
     </section>
     <template x-if="activeGame && phase !== 'hub'">
       <section class="play-session" :class="'session-' + activeGameId" aria-label="Permainan pilihan AI">
