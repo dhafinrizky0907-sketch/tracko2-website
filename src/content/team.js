@@ -2,9 +2,9 @@ export const teamMembers = [
   {
     id: 'hisyam',
     name: 'Muhammad Hisyam Adz Dzaki',
-    photo: '/assets/images/hisyam.webp?v=20261030',
-    photoScale: 1.35,
-    photoFocus: '50% 60%',
+    photo: '/assets/images/hisyam-20261207.jpg?v=20261207',
+    photoScale: 1.12,
+    photoFocus: '50% 62%',
     initials: 'MH',
     jobDesk: 'Programmer',
     quote: 'hmm',
