@@ -20,6 +20,7 @@ import './styles/page-motion.css';
 import './styles/footer.css';
 import './styles/no-separators.css';
 import './styles/account.css';
+import './styles/ui-polish.css';
 import Alpine from 'alpinejs';
 import calculator from './features/calculator.js';
 import teamProfiles from './features/team.js';
