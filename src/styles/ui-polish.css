@@ -189,6 +189,72 @@
   .team-card:active .team-profile-image, .ed-bar-row:active { transform: none; }
 }
 
+/* A more energetic, responsive finish shared across the site. */
+:root {
+  --ui-shadow: 0 18px 42px rgba(27, 75, 52, .14);
+  --ui-shadow-strong: 0 24px 56px rgba(27, 75, 52, .2);
+}
+body {
+  background-image:
+    radial-gradient(ellipse at 8% 18%, rgba(204, 232, 157, .20), transparent 26rem),
+    radial-gradient(ellipse at 94% 45%, rgba(167, 222, 218, .16), transparent 29rem);
+  background-attachment: fixed;
+}
+.site-header { transition: box-shadow 240ms ease, background-color 240ms ease; }
+.brand { transition: transform 260ms cubic-bezier(.2,.8,.2,1); }
+.brand:hover { transform: translateY(-1px); }
+.header-cta, .button { position: relative; isolation: isolate; overflow: hidden; }
+.header-cta::after, .button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 20%, rgba(255,255,255,.3) 48%, transparent 76%);
+  transform: translateX(-130%);
+  transition: transform 650ms cubic-bezier(.16,1,.3,1);
+}
+.header-cta:hover::after, .button:hover::after { transform: translateX(130%); }
+.section { position: relative; }
+.section-heading h2::after { width: 66px; transition: width 380ms cubic-bezier(.16,1,.3,1); }
+.section-heading:hover h2::after { width: 112px; }
+.home-service, .resource-card, .reference-card, .learning-article, .game-panel,
+.education-preview-concept, .team-profile-card, .calculator-panel, .about-project {
+  transition: transform 420ms cubic-bezier(.16,1,.3,1), box-shadow 420ms ease, border-color 320ms ease, background-color 320ms ease;
+}
+.home-service, .resource-card, .reference-card, .learning-article, .game-panel,
+.education-preview-concept, .team-profile-card, .calculator-panel {
+  box-shadow: 0 8px 24px rgba(27,75,52,.055);
+}
+.filter-tabs button[aria-pressed='true'], .result-tabs button[aria-pressed='true'],
+.ed-metric-switch button[aria-pressed='true'] { box-shadow: 0 5px 14px rgba(27,75,52,.14); }
+.welcome-copy .button { box-shadow: 0 10px 28px rgba(185,239,120,.22); }
+.welcome-copy .button:hover { box-shadow: 0 14px 34px rgba(185,239,120,.32); }
+.welcome-caption { animation: caption-arrive 800ms 420ms both; }
+.welcome-caption .icon { animation: caption-bob 1.8s ease-in-out infinite; }
+.simulation-status-dot { box-shadow: 0 0 0 0 rgba(102,179,100,.55); animation: status-pulse 2.2s ease-out infinite; }
+@keyframes caption-arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes caption-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+@keyframes status-pulse { 0% { box-shadow: 0 0 0 0 rgba(102,179,100,.5); } 70% { box-shadow: 0 0 0 8px rgba(102,179,100,0); } 100% { box-shadow: 0 0 0 0 rgba(102,179,100,0); } }
+@media (hover: hover) and (pointer: fine) {
+  .home-service:hover, .resource-card:hover, .reference-card:hover, .learning-article:hover,
+  .game-panel:hover, .education-preview-concept:hover, .team-profile-card:hover, .calculator-panel:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--ui-shadow);
+    border-color: rgba(92,139,66,.24);
+  }
+}
+@media (max-width: 720px) {
+  body { background-attachment: scroll; }
+  .section-heading h2::after { width: 46px; }
+  .section-heading:hover h2::after { width: 46px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header, .brand, .header-cta::after, .button::after, .section-heading h2::after,
+  .home-service, .resource-card, .reference-card, .learning-article, .game-panel,
+  .education-preview-concept, .team-profile-card, .calculator-panel, .welcome-caption,
+  .welcome-caption .icon, .simulation-status-dot { animation: none !important; transition: none !important; }
+}
+
 /* A calmer, more editorial visual system: warm stock, ink, and leaf green. */
 :root {
   --brand-leaf: #66864c;
@@ -331,4 +397,40 @@ body { background-color: var(--paper); color: var(--ink); }
 }
 @media (prefers-reduced-motion: reduce) {
   .welcome-hero::after, .simulation-status-dot { animation: none; }
+}
+
+/* Playful color accents and lively interactions, without turning every panel into a gradient. */
+:root {
+  --brand-leaf: #5c8b42;
+  --forest: #164c3d;
+  --lime: #e5f28c;
+  --paper: #f7f4e9;
+  --surface-soft: #edf2df;
+  --water: #e2f3f3;
+  --orange: #fff0d8;
+  --purple: #eee7ff;
+  --ui-shadow: 0 14px 34px rgba(36, 67, 45, .13);
+}
+.section-heading h2::after { background: linear-gradient(90deg, #ffbd59, #ee8f74, #8fcf7a); }
+.home-service:nth-child(4n + 1) { background: #f0f5df; }
+.home-service:nth-child(4n + 2) { background: #e8f4f3; }
+.home-service:nth-child(4n + 3) { background: #fff0dc; }
+.home-service:nth-child(4n) { background: #eee9fb; }
+.home-service:nth-child(4n + 1)::before { background: #cbe68a; }
+.home-service:nth-child(4n + 2)::before { background: #a7dfdc; }
+.home-service:nth-child(4n + 3)::before { background: #ffd39b; }
+.home-service:nth-child(4n)::before { background: #c9b9f2; }
+.mission-preview { background: linear-gradient(125deg, #e5f2d5, #def1ef 56%, #f3e9ff); }
+.mission-mini-game:nth-child(1) { background: #fff0d8; }
+.mission-mini-game:nth-child(2) { background: #e6f3ed; }
+.mission-mini-game:nth-child(3) { background: #eee8ff; }
+.team-card.is-active .team-profile-image { outline-color: #f2a94f; }
+.simulation-score strong { color: #bc6b42; }
+@media (hover: hover) and (pointer: fine) {
+  .button:hover, .header-cta:hover { transform: translateY(-2px); filter: saturate(1.12); }
+  .team-card:hover { transform: translateY(-4px) rotate(-.5deg); }
+  .home-service:hover { transform: translateY(-5px) rotate(-.35deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button, .header-cta, .team-card { transition: none; }
 }
