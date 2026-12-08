@@ -18,9 +18,9 @@
         <h1 id="android-title"><span class="android-brand" data-i18n-ignore>Tra<span class="welcome-brand-slate">C</span>k<span class="welcome-brand-slate">O₂</span></span> <span class="android-mobile">Mobile</span></h1>
         <p class="android-lead">Aktifkan deteksi otomatis untuk ChatGPT dan Gemini. Hubungkan akunmu sekali untuk mengakses riwayat dan estimasi dampak dari ponsel maupun web.</p>
         <div class="button-row">
-          <a class="button android-download" href="https://track-o2-project.vercel.app/downloads/tracko2-0.4.1-release.apk" download="tracko2-0.4.1-release.apk"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span>Unduh APK Android</span></a>
+          <a class="button android-download" href="/downloads/tracko2-0.5.0-auto-debug.apk" download="tracko2-0.5.0-auto-debug.apk"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span>Unduh APK Android</span></a>
         </div>
-        <p class="android-download-note">Versi 0.4.1 · Android 8.0+ · APK release</p>
+        <p class="android-download-note">Versi 0.5.0 · Android 8.0+ · Prototype otomatis (APK uji coba)</p>
       </div>
       <figure class="android-device-preview" aria-label="Pratinjau aplikasi TraCkO₂">
         <!-- site:app-phone-preview -->
@@ -30,7 +30,7 @@
     <section class="container android-features" aria-labelledby="android-features-title">
       <div class="android-section-heading"><h2 id="android-features-title">Kenali kebiasaanmu,<br>satu aktivitas setiap kali.</h2></div>
       <div class="android-feature-grid">
-        <article><svg class="icon" aria-hidden="true"><use href="#i-pen"></use></svg><h3>Deteksi aktivitas otomatis</h3><p>Aktifkan akses Accessibility untuk mendeteksi kiriman prompt teks pada aplikasi ChatGPT dan Gemini. Klasifikasi berjalan lokal; tinjau hasil deteksi sebelum masuk ke estimasi.</p></article>
+        <article><svg class="icon" aria-hidden="true"><use href="#i-pen"></use></svg><h3>Deteksi penggunaan otomatis</h3><p>Aktifkan Akses Penggunaan sekali. Dashboard mengelompokkan aplikasi AI yang dikenali dan menghitung estimasi sesi tanpa konfirmasi per aktivitas. Jenis prompt tidak dibaca.</p></article>
         <article><svg class="icon" aria-hidden="true"><use href="#i-document"></use></svg><h3>Lihat kembali riwayatmu</h3><p>Riwayat ponsel tetap tersedia tanpa internet. Setelah akun terhubung, metadata disinkronkan ke cloud dan dapat diakses dari web serta tab Account di ponsel.</p></article>
         <article><svg class="icon" aria-hidden="true"><use href="#i-leaf"></use></svg><h3>Pahami estimasinya</h3><p>Jelajahi estimasi CO₂e berdasarkan kategori yang kamu pilih. Hasil bergantung pada parameter prototipe dan tidak memverifikasi pemrosesan oleh penyedia AI.</p></article>
       </div>
@@ -39,10 +39,10 @@
     <section class="container android-faq" aria-labelledby="android-faq-title">
       <h2 id="android-faq-title">Sebelum mulai</h2>
       <div>
-        <details open><summary>Apa yang disimpan aplikasi?</summary><p>TraCkO₂ memakai Accessibility untuk membaca kolom prompt yang didukung dan mengenali sinyal pengiriman. Isi prompt diklasifikasi dalam memori, tidak disimpan atau diunggah. Hanya metadata layanan, kategori, waktu, dan status tinjauan yang disinkronkan.</p></details>
+        <details open><summary>Apa yang dicatat aplikasi?</summary><p>Prototype ini memakai Akses Penggunaan Android untuk mengenali aplikasi AI yang aktif dan durasi sesinya. Isi prompt tidak dibaca. Data prototype tampil di perangkat dan estimasi sesi bukan pengukuran emisi aktual.</p></details>
         <details><summary>Apakah perlu akun dan internet?</summary><p>Deteksi dan riwayat lokal tetap dapat digunakan tanpa akun. Buat akun di web dan pasangkan ponsel untuk sinkronisasi online. Perubahan diunggah saat internet tersedia; Android dapat menunda pekerjaan latar belakang.</p></details>
         <details><summary>Apakah angka CO₂e merupakan emisi sebenarnya?</summary><p>Angka tersebut adalah estimasi pembelajaran dengan faktor proposal TraCkO₂. Aplikasi tidak mengukur konsumsi listrik atau emisi aktual dari aktivitasmu di ChatGPT maupun Gemini.</p><a class="text-link" href="./kalkulator.html#metode">Pelajari metode perhitungan <span aria-hidden="true">↗</span></a></details>
-        <details><summary>Bagaimana cara memasang aplikasi?</summary><p>Unduh dan buka APK dari ponsel. Jika diminta, izinkan pemasangan dari browser atau pengelola berkas yang digunakan. Tidak perlu USB debugging atau komputer. Setelah terpasang, ikuti petunjuk aplikasi untuk mengaktifkan Accessibility.</p></details>
+        <details><summary>Bagaimana cara memasang aplikasi?</summary><p>Unduh dan buka APK dari ponsel. Jika diminta, izinkan pemasangan dari browser atau pengelola berkas. Buka Pengaturan Akses Penggunaan dan aktifkan izin untuk TraCkO₂. Izin ini diperlukan agar statistik aplikasi AI bisa dibaca.</p></details>
         <details><summary>Bagaimana cara memperbarui aplikasi?</summary><p>Pembaruan release berikutnya memakai tanda tangan yang sama agar riwayat tetap tersedia. Jika versi debug sudah terpasang, ekspor metadata yang diperlukan sebelum menghapusnya dan memasang versi ini. Menghapus aplikasi akan menghapus data lokal.</p></details>
       </div>
     </section>
