@@ -25,9 +25,9 @@ jobs:
       - name: Build signed debug APK
         run: gradle -p android-tracker assembleDebug
       - name: Add APK to website downloads
-        run: cp android-tracker/app/build/outputs/apk/debug/app-debug.apk public/downloads/tracko2-0.5.0-auto-debug.apk
+        run: cp android-tracker/app/build/outputs/apk/debug/app-debug.apk public/downloads/tracko2-0.5.1-auto-debug.apk
       - name: Publish APK asset to repository
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          commit_message: 'Add Android 0.5.0 automatic tracking prototype APK'
-          file_pattern: public/downloads/tracko2-0.5.0-auto-debug.apk
+          commit_message: 'Add Android 0.5.1 activity-category estimate APK'
+          file_pattern: public/downloads/tracko2-0.5.1-auto-debug.apk
