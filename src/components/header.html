@@ -13,8 +13,7 @@
     <a class="button button-small header-cta" href="./kalkulator.html">Mulai hitung <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
     <div class="header-controls">
       <div class="language-switch" role="group" aria-label="Pilih bahasa" x-cloak>
-        <button x-show="!$store.i18n.educationLanguages" type="button" lang="id" aria-label="Bahasa Indonesia" :aria-pressed="$store.i18n.locale === 'id'" @click="$store.i18n.setLocale('id')">ID</button>
-        <button x-show="$store.i18n.educationLanguages" type="button" lang="zh-CN" aria-label="简体中文" :aria-pressed="$store.i18n.locale === 'zh-CN'" @click="$store.i18n.setLocale('zh-CN')">中文</button>
+        <button type="button" lang="zh-CN" aria-label="简体中文" :aria-pressed="$store.i18n.locale === 'zh-CN'" @click="$store.i18n.setLocale('zh-CN')">中文</button>
         <button type="button" lang="en" aria-label="English" :aria-pressed="$store.i18n.locale === 'en'" @click="$store.i18n.setLocale('en')">EN</button>
       </div>
       <div class="account-nav" x-data="{ profileOpen: false }" @click.outside="profileOpen = false" @keydown.escape="profileOpen = false" data-i18n-ignore>

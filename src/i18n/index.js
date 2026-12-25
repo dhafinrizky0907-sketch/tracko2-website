@@ -2,7 +2,7 @@ import { translations } from './catalogue.js';
 import { educationChinese, footprintEnglish } from './education-chinese.js';
 
 export const languageKey = 'tracko2-language';
-const supported = locale => locale === 'id' || locale === 'en';
+const supported = locale => ['id', 'en', 'zh-CN'].includes(locale);
 const normalize = text => text.trim().replace(/\s+/g, ' ');
 const english = key => footprintEnglish[key] ?? translations.get(key);
 const hasTranslation = key => Object.hasOwn(educationChinese, key) || english(key) !== undefined;
@@ -60,23 +60,19 @@ export function collectBindings(root) {
 
 export function createI18n(root, storage) {
   const apply = collectBindings(root);
-  const educationLanguages = root.body?.dataset.page === 'education';
-  const educationKey = 'tracko2-education-language';
   let locale = readLocale(storage);
-  if (educationLanguages) {
-    try { locale = storage?.getItem(educationKey) === 'en' ? 'en' : 'zh-CN'; }
+  if (locale === 'id') {
+    try { locale = storage?.getItem('tracko2-education-language') === 'en' ? 'en' : 'zh-CN'; }
     catch { locale = 'zh-CN'; }
   }
   apply(locale);
   return {
-    locale, educationLanguages, announcement: '',
+    locale, announcement: '',
     t(text, values) { return translate(text, this.locale, values); },
     setLocale(value) {
-      if ((educationLanguages ? !['zh-CN', 'en'].includes(value) : !supported(value)) || value === this.locale) return;
+      if (!['zh-CN', 'en'].includes(value) || value === this.locale) return;
       this.locale = value;
-      if (educationLanguages) {
-        try { storage?.setItem(educationKey, value); } catch { /* Preference remains active for this page. */ }
-      } else saveLocale(value, storage);
+      saveLocale(value, storage);
       apply(value);
       this.announcement = value === 'zh-CN' ? '语言已切换为简体中文。' : this.t('Bahasa diubah ke Bahasa Indonesia.');
       root.dispatchEvent?.(new Event('tracko2:locale'));
