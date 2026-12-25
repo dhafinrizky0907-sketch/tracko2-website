@@ -1,25 +1,37 @@
-.science-panel { margin-block: 2rem; padding: clamp(1rem, 3vw, 2rem); border: 1px solid #739785; border-radius: 1rem; background: #103f35; color: #fff; }
-.science-panel h2, .science-panel h3, .science-panel a { color: #fff; }
+.science-panel { margin-block: 2rem; color: var(--forest); }
 .science-panel [hidden] { display: none !important; }
 .science-panel form, .science-panel section, .science-panel details { margin-block: 1rem; }
-.science-grid, .science-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr)); gap: 1rem; margin-block: 1rem; }
+.science-grid, .science-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 1rem;
+  margin-block: 1rem;
+}
 .science-panel label { display: grid; gap: .35rem; min-width: 0; }
-.science-panel input:not([type=checkbox]), .science-panel select, .science-panel textarea { width: 100%; padding: .65rem; border: 1px solid #779587; border-radius: .45rem; background: #fff; color: #163b2e; font: inherit; }
-.science-panel textarea { resize: vertical; }
+.science-panel input:not([type=checkbox]), .science-panel select {
+  width: 100%;
+  padding: .65rem;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
 .science-panel .science-check { display: flex; align-items: center; gap: .55rem; margin-block: .75rem; }
-.science-panel .science-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
-.science-panel .button-quiet { color: #fff; border-color: #a8cabc; }
+.science-actions { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin-block: 1rem; }
+.science-actions a { color: var(--forest); text-underline-offset: 3px; }
 .science-panel button:disabled { opacity: .6; }
-.science-metrics div { padding: .75rem; border: 1px solid #739785; border-radius: .5rem; }
-.science-panel dd { margin: .25rem 0; overflow-wrap: anywhere; }
+.science-metrics div { padding: 1rem; background: #e9f1e6; border: 1px solid #d9e5d4; border-radius: .65rem; }
+.science-metrics dd { margin: .35rem 0 0; font-size: 1.5rem; font-weight: 700; overflow-wrap: anywhere; }
 .science-panel meter { width: 100%; }
-.science-table { overflow: auto; }
-.science-table table { width: 100%; }
-.science-table th, .science-table td { padding: .45rem; text-align: left; }
 .science-panel summary { cursor: pointer; font-weight: 600; }
-#science-days, #eco-bars { display: grid; gap: .5rem; margin-block: 1rem; }
-.metric-calculators { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 1rem; }
-.science-panel .metric-calculator { margin-block: 0; padding: 1rem; border: 1px solid #739785; border-radius: .75rem; scroll-margin-top: 7rem; }
-.metric-formula { margin-top: 1rem; padding-top: .75rem; border-top: 1px solid #739785; }
+#science-days { display: grid; gap: .5rem; margin-block: 1rem; }
+.science-panel .metric-calculator {
+  margin-block: 1.5rem;
+  padding: clamp(1rem, 4vw, 1.75rem);
+  scroll-margin-top: 7rem;
+}
+.metric-calculator h3 { margin: 0 0 1rem; font-size: clamp(1.35rem, 3vw, 1.75rem); }
+.metric-formula { margin-top: 1.25rem; padding: 1rem; background: #f4f7f2; border-radius: .65rem; }
 .metric-formula h4 { margin: 0 0 .5rem; }
 .metric-formula p { margin: 0; }
