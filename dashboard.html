@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#103f35"><meta name="robots" content="noindex"><meta name="description" content="Lihat aktivitas AI, estimasi dampak, dan koneksi ponselmu di TraCkO₂."><title>Dashboard — TraCkO₂</title><script type="module" src="/src/main.js"></script></head>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#103f35"><meta name="robots" content="noindex"><meta name="description" content="Lihat aktivitas AI, estimasi dampak, dan koneksi ponselmu di TraCkO₂."><title>Dashboard — TraCkO₂</title><script type="module" src="/src/pages/dashboard.js"></script></head>
 <body data-page="dashboard"><!-- site:icons --><!-- site:header -->
 <main id="main" class="container account-page dashboard-page" x-data="activityDashboard">
-  <div class="dashboard-heading"><div><a href="./index.html" class="text-link">← Beranda</a><h1 x-text="$t('Aktivitas AI-mu')">Aktivitas AI-mu</h1><p class="muted" x-text="$store.account.user?.email ?? ''"></p></div><div class="connection-status" :class="connection"><span class="connection-dot" aria-hidden="true"></span><span role="status" x-text="connectedText"></span></div></div>
+  <div class="dashboard-heading"><div><a href="./home.html" class="text-link">← Beranda</a><h1 x-text="$t('Aktivitas AI-mu')">Aktivitas AI-mu</h1><p class="muted" x-text="$store.account.user?.email ?? ''"></p></div><div class="connection-status" :class="connection"><span class="connection-dot" aria-hidden="true"></span><span role="status" x-text="connectedText"></span></div></div>
   <p class="account-error" role="alert" x-show="error" x-text="error" x-cloak></p><button class="button button-quiet" type="button" x-show="error" @click="$store.account.restore(); refresh()" x-cloak x-text="$t('Coba lagi')">Coba lagi</button>
   <p x-show="loading" role="status" x-text="$t('Memuat aktivitas…')">Memuat aktivitas…</p>
   <template x-if="data"><div>

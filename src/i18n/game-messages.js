@@ -1,5 +1,6 @@
 // Mission UI copy stays separate from the scenario content and its answer order.
 export const gameMessages = {
+  'Buka simulasi 2D Jaga Pusat Data': 'Open the 2D Data Center simulation',
   'Jejak navigasi': 'Breadcrumb',
   'Belajar sambil bermain': 'Learn through play',
   'Misi Jejak AI': 'AI Footprint Mission',

@@ -15,7 +15,7 @@ function authoredCopy(html) {
     if (!attribute[1].includes('$t(') && !attribute[1].includes('?')) sources.add(attribute[1]);
   }
   for (const binding of content.matchAll(/\$t\('([^']+)'/g)) sources.add(binding[1]);
-  return [...sources].filter(source => source && !/^(?:Home|Games|Games — TraCkO2|AI|H₂O|kWh|\d+|[./↔←↗?✓●:·]|500 mL)$/u.test(source));
+  return [...sources].filter(source => /\p{L}/u.test(source) && !/^(?:Home|Games|Games — TraCkO2|AI|H₂O|kWh|500 mL)$/u.test(source));
 }
 
 test('mission page copy, dynamic labels, and accessible names all have registered English translations', () => {
@@ -32,8 +32,10 @@ test('mission page copy, dynamic labels, and accessible names all have registere
 });
 
 test('mission preview copy uses the same translations as the full game', () => {
-  const home = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-  const preview = home.match(/<a class="mission-preview"[\s\S]*?<\/a>/)?.[0];
+  const home = readFileSync(new URL('../home.html', import.meta.url), 'utf8');
+  assert.match(home, /<!-- site:home-games -->/);
+  const games = readFileSync(new URL('../src/components/home-games.html', import.meta.url), 'utf8');
+  const preview = games.match(/<a class="mission-preview"[\s\S]*?<\/a>/)?.[0];
   assert.ok(preview, 'Homepage links to the game preview');
   for (const source of authoredCopy(preview)) {
     assert.ok(translations.has(source), `Missing game preview translation: ${source}`);

@@ -36,7 +36,7 @@ export function accountStore() {
       try {
         await accountApi('/auth/logout', 'POST');
         this.user = null;
-        location.assign('./index.html');
+        location.assign('./home.html');
       } catch (error) { this.error = error.message; this.signingOut = false; }
     }
   };

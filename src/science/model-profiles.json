@@ -1,0 +1,34 @@
+{
+  "published": {
+    "id": "gemini",
+    "label": "Gemini Apps · Mei 2025",
+    "wh": 0.24,
+    "carbonG": 0.03,
+    "directMl": 0.26
+  },
+  "benchmark": [
+    {
+      "id": "dense-8",
+      "label": "Dense 8B · H100 FP16",
+      "parameters": 8
+    },
+    {
+      "id": "dense-32",
+      "label": "Dense 32B · H100 FP16",
+      "parameters": 32
+    },
+    {
+      "id": "dense-70",
+      "label": "Dense 70B · H100 FP16",
+      "parameters": 70
+    }
+  ],
+  "environment": {
+    "batch": 64,
+    "gpuMemoryGB": 80,
+    "bits": 16,
+    "memoryOverhead": 1.2,
+    "hostWatts": 1200,
+    "hostGpuSlots": 8
+  }
+}

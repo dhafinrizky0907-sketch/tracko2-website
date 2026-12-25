@@ -1,0 +1,146 @@
+[
+  {
+    "author": "Wilkins et al.",
+    "year": 2024,
+    "type": "HotCarbon · prosiding",
+    "title": "Offline Energy-Optimal LLM Serving",
+    "url": "https://arxiv.org/abs/2407.04014",
+    "relevance": "Regresi energi terhadap token dan perangkat"
+  },
+  {
+    "author": "Luccioni et al.",
+    "year": 2024,
+    "type": "ACM FAccT · prosiding",
+    "title": "Power Hungry Processing",
+    "url": "https://doi.org/10.1145/3630106.3658542",
+    "relevance": "Perbandingan energi lintas tugas AI"
+  },
+  {
+    "author": "Berthelot et al.",
+    "year": 2024,
+    "type": "Procedia CIRP · prosiding",
+    "title": "Estimating the Environmental Impact of Generative-AI Services Using an LCA-Based Methodology",
+    "url": "https://doi.org/10.1016/j.procir.2024.01.098",
+    "relevance": "Batas penilaian daur hidup"
+  },
+  {
+    "author": "Luccioni et al.",
+    "year": 2023,
+    "type": "JMLR · jurnal",
+    "title": "Estimating the Carbon Footprint of BLOOM",
+    "url": "https://www.jmlr.org/beta/papers/v24/23-0069.html",
+    "relevance": "Emisi pelatihan dan inferensi"
+  },
+  {
+    "author": "Poddar et al.",
+    "year": 2025,
+    "type": "NAACL · prosiding",
+    "title": "Towards Sustainable NLP",
+    "url": "https://aclanthology.org/2025.naacl-long.632/",
+    "relevance": "Benchmark energi inferensi"
+  },
+  {
+    "author": "Li et al.",
+    "year": 2025,
+    "type": "ACM · jurnal",
+    "title": "Making AI Less Thirsty",
+    "url": "https://doi.org/10.1145/3724499",
+    "relevance": "Air langsung dan air pembangkitan listrik"
+  },
+  {
+    "author": "Lei et al.",
+    "year": 2025,
+    "type": "Resources, Conservation and Recycling · jurnal",
+    "title": "The Water Use of Data Center Workloads",
+    "url": "https://doi.org/10.1016/j.resconrec.2025.108310",
+    "relevance": "Faktor konsumsi air pusat data"
+  },
+  {
+    "author": "Chung et al.",
+    "year": 2025,
+    "type": "NeurIPS Datasets and Benchmarks · prosiding",
+    "title": "The ML.ENERGY Benchmark",
+    "url": "https://arxiv.org/abs/2505.06371",
+    "relevance": "Sumber benchmark energi untuk EcoLogits"
+  },
+  {
+    "author": "Tschand et al.",
+    "year": 2025,
+    "type": "IEEE HPCA · prosiding",
+    "title": "MLPerf Power",
+    "url": "https://doi.org/10.1109/HPCA61900.2025.00092",
+    "relevance": "Pengukuran daya untuk benchmark ML"
+  },
+  {
+    "author": "Jiang et al.",
+    "year": 2023,
+    "type": "EMNLP · prosiding",
+    "title": "LLMLingua",
+    "url": "https://aclanthology.org/2023.emnlp-main.825/",
+    "relevance": "Kompresi prompt"
+  },
+  {
+    "author": "Pan et al.",
+    "year": 2024,
+    "type": "Findings of ACL · prosiding",
+    "title": "LLMLingua-2",
+    "url": "https://aclanthology.org/2024.findings-acl.57/",
+    "relevance": "Retensi informasi saat kompresi"
+  },
+  {
+    "author": "Jiang et al.",
+    "year": 2024,
+    "type": "ACL · prosiding",
+    "title": "LongLLMLingua",
+    "url": "https://aclanthology.org/2024.acl-long.91/",
+    "relevance": "Kompresi konteks panjang"
+  },
+  {
+    "author": "Li et al.",
+    "year": 2023,
+    "type": "EMNLP · prosiding",
+    "title": "Compressing Context to Enhance Inference Efficiency of Large Language Models",
+    "url": "https://aclanthology.org/2023.emnlp-main.391/",
+    "relevance": "Deteksi redundansi konteks"
+  },
+  {
+    "author": "Feng et al.",
+    "year": 2022,
+    "type": "ACL · prosiding",
+    "title": "Language-agnostic BERT Sentence Embedding",
+    "url": "https://aclanthology.org/2022.acl-long.62/",
+    "relevance": "Embedding multibahasa untuk kajian lanjutan"
+  },
+  {
+    "author": "Verdecchia et al.",
+    "year": 2023,
+    "type": "WIREs Data Mining and Knowledge Discovery · jurnal",
+    "title": "A Systematic Review of Green AI",
+    "url": "https://doi.org/10.1002/widm.1507",
+    "relevance": "Konteks riset Green AI"
+  },
+  {
+    "author": "Sánchez-Mompó et al.",
+    "year": 2025,
+    "type": "Information · jurnal",
+    "title": "Green MLOps to Green GenOps",
+    "url": "https://doi.org/10.3390/info16040281",
+    "relevance": "Studi konsumsi energi operasi ML"
+  },
+  {
+    "author": "Elsworth et al.",
+    "year": 2025,
+    "type": "arXiv · preprint v1",
+    "title": "Measuring the Environmental Impact of Delivering AI at Google Scale",
+    "url": "https://arxiv.org/html/2508.15734v1",
+    "relevance": "Median permintaan teks Gemini Apps"
+  },
+  {
+    "author": "EcoLogits",
+    "year": null,
+    "type": "Dokumentasi teknis",
+    "title": "LLM Inference Methodology",
+    "url": "https://ecologits.ai/latest/methodology/llm_inference/",
+    "relevance": "Model benchmark GPU, host, batas operasional"
+  }
+]

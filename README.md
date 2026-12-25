@@ -34,7 +34,7 @@ Implementasi ini dibuat tanpa menjalankan tes, QA atau verifikasi atas permintaa
 
 | Rute | Isi |
 | --- | --- |
-| `index.html` | Hero foto, empat layanan, animasi scroll, grafik edukasi, trial kalkulator, Games, dan tim |
+| `home.html` | Beranda, materi pengantar, kalkulator ringkas, Games, dan tim |
 | `edukasi.html` | Edukasi: grafik Luccioni, diagram air, materi dengan pencarian dan filter |
 | `kalkulator.html` | CarbsCulator, rincian, analogi, saran, simulasi, rumus LaTeX interaktif dan metode |
 | `game.html` | Tiga game solo × lima ronde: perbandingan energi, pilihan tugas dan estimasi air; konfirmasi, hasil, review, replay, ID/EN |
@@ -46,7 +46,8 @@ APK online: `public/downloads/tracko2-online-0.4.0-debug.apk`, disalin dari buil
 ## Mengubah sumber
 
 - Header dan footer: `src/components/header.html` dan `src/components/footer.html`.
-- Beranda/Home: `index.html` mengatur urutan bagian. Markup hero, layanan, kalkulator ringkas, dan Games berada masing-masing di `src/components/home-hero.html`, `home-services.html`, `home-calculator.html`, dan `home-games.html`.
+- Beranda memakai `home.html`, `src/pages/home.css`, dan `src/pages/home.js`. Vite juga menerbitkan beranda di `index.html` untuk tautan lama. Komponen beranda ada di `src/components/`.
+- CarbsCulator 2.0 dan EcoPrompt ada di `kalkulator.html` dengan aset halaman di `src/pages/` dan mesin hitung di `src/science/`. Lihat [metodologi dan daftar referensi](METHODOLOGY.md).
 - About Team: markup tersendiri di `src/components/team.html`; daftar anggota ada di `src/content/team.js`, interaksi di `src/features/team.js`, dan tampilannya di `src/styles/team.css`.
 - Favicon dan gambar preview tautan: `public/favicon.png`, `public/favicon.ico`, `public/apple-touch-icon.png`, dan `public/assets/images/brand/tracko2-share.png`. Metadata Open Graph/Twitter dan origin publik berada di `src/build/site-metadata.js`; setiap route memakai judul, deskripsi, dan canonical URL masing-masing. Aset perlu ikut deployment agar preview tautan publik berubah.
 - Diagram edukasi: `src/components/education.html`, `src/features/education.js`, `src/content/education-data.js`, `src/styles/education.css`.
@@ -87,4 +88,4 @@ Catatan trial Home: `docs/verification-home-trial-2026-10-25.md`, mencakup 30 te
 
 Pemeriksaan profil tim dan penamaan Edukasi dicatat di `docs/verification-home-trial-2026-10-25.md`. Pemilihan anggota membesarkan potret aktif dan mengganti detail selama 620 ms; perangkat mobile memakai baris yang bisa digeser. Arrow Left/Right, Home, dan End juga memilih profil. Reduced motion mematikan animasi.
 
-Perubahan ini belum diterbitkan ke Netlify. Akun, Firebase, dan database pengguna tidak diubah. Video lama tetap lokal, sekitar 48 MB, tanpa autoplay; kompresi dan caption video belum dikerjakan. Rencana data pengguna ada di `docs/user-data-roadmap.md`. Sumber asli tetap berada di `legacy/2026-10-25/` sebagai arsip.
+Website aktif diterbitkan lewat Vercel. Rencana pengelolaan data pengguna ada di `docs/user-data-roadmap.md`. Kode arsip sebelum refaktor tersedia melalui riwayat Git.

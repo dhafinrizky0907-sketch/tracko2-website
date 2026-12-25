@@ -1,0 +1,82 @@
+<section id="ilmiah" class="science-panel" data-science>
+  <h2>CarbsCulator 2.0</h2>
+  <p>Scientific Estimate — Not a Direct Measurement</p>
+  <p><a href="#ecoprompt">Buka EcoPrompt →</a></p>
+  <form id="science-form">
+    <div class="science-grid">
+      <label>Metode <select name="method"><option value="published">Referensi terbitan · Gemini Apps</option><option value="benchmark">Benchmark · EcoLogits</option><option disabled>Wilkins · kalibrasi belum tersedia</option></select></label>
+      <label id="benchmark-profile" hidden>Profil simulasi <select name="model"></select></label>
+      <label>Jumlah permintaan<input name="requests" type="number" value="1" min="1" max="1000000" required></label>
+      <label>Kategori aktivitas <select name="category"><option value="short">Tanya jawab singkat</option><option value="summary">Ringkasan</option><option value="long">Tulisan panjang</option></select></label>
+      <label>Token masukan<input name="input" type="number" min="0" max="1000000"></label>
+      <label>Token keluaran<input name="output" type="number" min="1" max="100000"></label>
+      <label>Sumber jumlah token keluaran <select name="outputKind"><option value="projected">Proyeksi</option><option value="actual">Jumlah dari penyedia</option><option value="estimated">Estimasi dari teks</option></select></label>
+    </div>
+    <details id="science-factors" hidden>
+      <summary>Faktor lingkungan untuk simulasi</summary>
+      <p>Gunakan faktor konsumsi air dan catat lokasi, tahun, serta sumbernya. Faktor kosong menghasilkan N/A.</p>
+      <div class="science-grid">
+        <label>PUE<input name="pue" type="number" min="1" step="any"></label>
+        <label>Intensitas karbon (g CO₂e/kWh)<input name="ci" type="number" min="0" step="any"></label>
+        <label>WUE langsung (L/kWh TI)<input name="onsite" type="number" min="0" step="any"></label>
+        <label>WUE tidak langsung (L/kWh listrik)<input name="offsite" type="number" min="0" step="any"></label>
+        <label>Lokasi, tahun, dan sumber faktor<input name="factorSource" maxlength="250"></label>
+      </div>
+    </details>
+    <button class="button" type="submit">Hitung dampak</button>
+  </form>
+  <p id="science-error" role="alert"></p>
+  <section id="science-results" aria-live="polite" hidden>
+    <h3>Hasil skenario</h3><p id="science-boundary"></p>
+    <dl id="science-metrics" class="science-metrics"></dl>
+    <label class="science-check"><input id="science-completed" type="checkbox"> Aktivitas ini sudah dilakukan</label>
+    <button id="science-save" class="button button-quiet" type="button" disabled>Simpan ke riwayat</button>
+    <p id="science-status" role="status"></p>
+  </section>
+  <details>
+    <summary>Sumber dan batas perhitungan</summary>
+    <p>Referensi Gemini Apps memakai median permintaan teks Mei 2025. Energinya mencakup overhead fasilitas. Karbon mengikuti cakupan studi, termasuk perangkat keras. Angka air mewakili air pendinginan.</p>
+    <p>Benchmark memakai profil H100 FP16 dengan batch 64. Energi TI = GPU + host. Energi fasilitas = TI × PUE. Karbon = kWh fasilitas × intensitas karbon. Air langsung memakai kWh TI. Air tidak langsung memakai kWh fasilitas.</p>
+    <p>Benchmark menggunakan token keluaran. Persamaan Wilkins memerlukan koefisien terkalibrasi untuk kombinasi model dan perangkat yang sesuai.</p>
+    <a href="./referensi.html#scientific-references">Referensi ilmiah →</a>
+  </details>
+</section>
+
+<section id="ecoprompt" class="science-panel">
+  <h2>EcoPrompt AI</h2>
+  <p>Eco Lite memproses teks di perangkat ini. Eco Smart belum tersedia.</p>
+  <form id="eco-form">
+    <div class="science-grid">
+      <label>Prompt asli <textarea name="prompt" rows="6" maxlength="50000" required></textarea></label>
+      <label>Respons AI jika tersedia <textarea name="response" rows="6" maxlength="50000"></textarea></label>
+      <label>Kebutuhan respons <select name="responseMode"><option value="preserve">Pertahankan kebutuhan asli</option><option value="concise">Respons lebih ringkas</option><option value="custom">Panjang atau format pilihan</option></select></label>
+      <label id="eco-custom" hidden>Panjang atau format pilihan <input name="custom" maxlength="250"></label>
+    </div>
+    <div class="science-actions"><button type="submit" class="button">Optimalkan prompt</button><button type="reset" class="button button-quiet">Reset</button></div>
+  </form>
+  <p id="eco-status" role="status"></p>
+  <section id="eco-result" hidden>
+    <label>Prompt hasil optimasi <textarea id="eco-text" rows="6" maxlength="50000"></textarea></label>
+    <p id="eco-change"></p><p id="eco-stats" aria-live="polite"></p>
+    <details><summary>Analisis prompt asli</summary><dl id="eco-analysis"></dl></details>
+    <p id="eco-review"></p>
+    <div class="science-grid">
+      <label>Proyeksi token keluaran setelah optimasi <input id="eco-output" type="number" min="1" max="100000" placeholder="Kosong = sama dengan skenario asli"></label>
+      <label>Energi fasilitas untuk optimasi (Wh) <input id="eco-overhead" type="number" min="0" step="any" placeholder="Kosong = belum diketahui"></label>
+    </div>
+    <div class="science-actions"><button id="eco-copy" type="button" class="button button-quiet">Salin prompt</button><button id="eco-compare" type="button" class="button">Bandingkan dampak</button></div>
+  </section>
+  <section id="eco-comparison" hidden aria-live="polite">
+    <h3>Perbandingan skenario</h3>
+    <div class="science-table"><table><thead><tr><th scope="col">Metrik</th><th scope="col">Prompt asli</th><th scope="col">Setelah optimasi</th></tr></thead><tbody id="eco-rows"></tbody></table></div>
+    <div id="eco-bars"></div><p id="eco-savings"></p>
+  </section>
+</section>
+
+<section class="science-panel">
+  <h2>Riwayat di perangkat ini</h2>
+  <p>Riwayat berisi estimasi aktivitas yang kamu tandai selesai. Teks prompt tidak disimpan.</p>
+  <dl id="science-totals" class="science-metrics"></dl>
+  <div id="science-days" aria-label="Grafik permintaan harian"></div>
+  <button id="science-clear" class="button button-quiet" type="button" hidden>Hapus riwayat dari perangkat ini</button>
+</section>
