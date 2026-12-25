@@ -5,7 +5,7 @@ import { activityAdvice, comparisonBasis } from '../content/result-insights.js';
 import { buildCalculatorUrl, parseCalculatorHandoff } from './calculator-handoff.js';
 
 export default (mode = 'full') => ({
-  mode, trialResultUrl: './kalkulator.html',
+  mode, trialResultUrl: './kalkulator-edukasi.html',
   counts: { chat: 0, summary: 0, longText: 0, image: 0 },
   result: null, error: '', dirty: false, displayTotal: 0,
   _calculationRevision: 0,

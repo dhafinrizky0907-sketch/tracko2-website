@@ -8,7 +8,7 @@ const sample = { chat: 10, summary: 3, longText: 1, image: 2 };
 const searchFor = counts => new URL(buildCalculatorUrl(counts), 'http://localhost/').search;
 
 test('Home trial handoff retains every count and recomputes the same result', () => {
-  assert.equal(buildCalculatorUrl(sample), './kalkulator.html?from=home&chat=10&summary=3&longText=1&image=2#hasil');
+  assert.equal(buildCalculatorUrl(sample), './kalkulator-edukasi.html?from=home&chat=10&summary=3&longText=1&image=2#hasil');
   const counts = parseCalculatorHandoff(searchFor(sample));
   assert.deepEqual(counts, sample);
   assert.equal(estimate(counts).total, 13.2);

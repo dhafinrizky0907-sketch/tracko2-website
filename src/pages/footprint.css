@@ -1,0 +1,12 @@
+#footprint-form [hidden], #hasil [hidden], #metode [hidden] { display: none !important; }
+.footprint-progress { display: flex; flex-wrap: wrap; gap: .35rem .75rem; list-style: none; margin: 0 0 1rem; padding: 0; color: var(--muted); }
+.footprint-progress [aria-current=step] { font-weight: 700; color: var(--forest); border-bottom: 2px solid var(--forest); }
+#footprint-form fieldset { min-width: 0; border: 0; padding: 0; margin: 0; }
+#footprint-form legend { font-weight: 700; margin-bottom: .6rem; }
+#footprint-form label { display: grid; gap: .35rem; margin-bottom: .75rem; }
+#footprint-form input, #footprint-form select { width: 100%; padding: .6rem; background: white; border: 1px solid var(--line); border-radius: .5rem; font: inherit; color: var(--forest); }
+.footprint-metric { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1rem; padding-block: .35rem; border-bottom: 1px solid var(--line); }
+.footprint-metric dd { font-weight: 600; margin: 0; overflow-wrap: anywhere; }
+#footprint-download { margin-top: .75rem; }
+#footprint-formula span { display: block; margin-block: .5rem; }
+#metode .math-surface { min-height: 0; padding: 1.25rem; align-items: flex-start; }
