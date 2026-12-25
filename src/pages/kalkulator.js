@@ -13,6 +13,11 @@ const metrics = [
   ['carbonG', 'Karbon (g CO₂e)'], ['directMl', 'Air langsung (mL)'],
   ['indirectMl', 'Air tidak langsung (mL)'], ['totalMl', 'Total air (mL)']
 ];
+const calculatorMetrics = {
+  energi: ['wh', 'kwh'],
+  karbon: ['carbonG'],
+  air: ['directMl', 'indirectMl', 'totalMl']
+};
 const format = value => value == null ? 'N/A' : new Intl.NumberFormat('id-ID', { maximumSignificantDigits: 6 }).format(value);
 const historyKey = 'tracko2.science.history.v1';
 let snapshot;
@@ -79,6 +84,7 @@ function renderImpactDashboard() {
 
 function discardResult() {
   snapshot = undefined;
+  for (const key of Object.keys(calculatorMetrics)) byId('hasil-' + key).hidden = true;
   byId('science-results').hidden = true;
   byId('science-completed').checked = false;
   byId('science-save').disabled = true;
@@ -92,11 +98,14 @@ form.elements.method.addEventListener('change', () => {
   const benchmark = form.elements.method.value === 'benchmark';
   byId('benchmark-profile').hidden = !benchmark;
   byId('science-factors').hidden = !benchmark;
+  for (const formula of document.querySelectorAll('[data-formula-method]')) {
+    formula.hidden = formula.dataset.formulaMethod !== form.elements.method.value;
+  }
 });
 
 form.addEventListener('submit', event => {
   event.preventDefault();
-  discardResult();
+  const calculator = event.submitter?.value ?? 'energi';
   byId('science-error').textContent = '';
   try {
     const config = settings();
@@ -105,8 +114,11 @@ form.addEventListener('submit', event => {
     byId('science-boundary').textContent = config.method === 'published'
       ? 'Gemini Apps · median Mei 2025 · skenario berdasarkan jumlah permintaan.'
       : `Benchmark H100 · energi TI ${format(impact.itWh)} Wh · ${form.elements.outputKind.selectedOptions[0].textContent.toLowerCase()} token keluaran. ${source ? 'Sumber faktor yang dimasukkan: ' + source : 'Faktor lingkungan mengikuti isian simulasi.'}`;
-    byId('science-metrics').replaceChildren(...metrics.map(([key, label]) => definition(label, format(impact[key]))));
-    snapshot = { config, impact };
+    const output = byId('hasil-' + calculator);
+    const selected = metrics.filter(([key]) => calculatorMetrics[calculator].includes(key));
+    output.replaceChildren(...selected.map(([key, label]) => definition(label, format(impact[key]))));
+    output.hidden = false;
+    if (byId('science-status').textContent !== 'Aktivitas tersimpan.') snapshot = { config, impact };
     byId('science-results').hidden = false;
   } catch (error) {
     byId('science-error').textContent = error.message;

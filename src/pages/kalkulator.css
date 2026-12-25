@@ -18,3 +18,8 @@
 .science-table th, .science-table td { padding: .45rem; text-align: left; }
 .science-panel summary { cursor: pointer; font-weight: 600; }
 #science-days, #eco-bars { display: grid; gap: .5rem; margin-block: 1rem; }
+.metric-calculators { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 1rem; }
+.science-panel .metric-calculator { margin-block: 0; padding: 1rem; border: 1px solid #739785; border-radius: .75rem; scroll-margin-top: 7rem; }
+.metric-formula { margin-top: 1rem; padding-top: .75rem; border-top: 1px solid #739785; }
+.metric-formula h4 { margin: 0 0 .5rem; }
+.metric-formula p { margin: 0; }
