@@ -51,7 +51,7 @@ function syncMethod() {
   for (const field of byId('water-advanced').querySelectorAll('input, select')) field.disabled = published;
   byId('water-manual').disabled = !manual;
   byId('water-benchmark').disabled = !benchmark;
-  for (const formula of form.querySelectorAll('[data-formula-method]')) {
+  for (const formula of byId('hitung-air').querySelectorAll('[data-formula-method]')) {
     formula.hidden = formula.dataset.formulaMethod !== (published ? 'published' : 'benchmark');
   }
 }
@@ -71,32 +71,85 @@ function syncProfile() {
 
 function estimate() {
   const requests = form.elements.requests.value;
-  if (method.value === 'published') return calculatePublishedReference(requests);
+  if (method.value === 'published') return { result: calculatePublishedReference(requests), requests };
   const rows = mix.map(([weight, intensity]) => ({ weight: weight.value, intensity: intensity.value }));
   const offsite = rows.some(row => row.weight !== '' || row.intensity !== '')
     ? weightedWaterIntensity(rows) : byId('water-offsite').value;
   const pue = byId('water-pue').value;
   const onsite = byId('water-onsite').value;
-  if (method.value === 'benchmark') return estimateImpact({
+  if (method.value === 'benchmark') return { pue, onsite, offsite, result: estimateImpact({
     method: 'benchmark', requests, model: form.elements.model.value,
     output: form.elements.output.value, factors: { pue, onsite, offsite }
-  });
-  return waterScenario({
+  }) };
+  const boundary = byId('water-boundary').value;
+  return { pue, onsite, offsite, boundary, result: waterScenario({
     requests, energy: byId('water-energy').value, unit: byId('water-unit').value,
-    boundary: byId('water-boundary').value, pue, onsite, offsite
-  });
+    boundary, pue, onsite, offsite
+  }) };
 }
 
-form.addEventListener('input', () => {
+const animation = byId('water-animation');
+const steps = byId('water-steps');
+const quantity = value => value == null || value === '' ? 'N/A' : format.format(Number(value));
+let playback = [];
+
+function playSteps() {
+  for (const frame of playback) frame.cancel();
+  playback = [];
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  playback = [...steps.children].map((step, index) => step.animate([
+    { opacity: 0, transform: 'translateY(8px)' },
+    { opacity: 1, transform: 'translateY(0)' }
+  ], { duration: 360, delay: index * 470, easing: 'ease-out', fill: 'backwards' }));
+}
+
+function renderSteps({ result, requests, pue, onsite, offsite, boundary }) {
+  const lines = [];
+  if (method.value === 'published') {
+    lines.push('Air pendinginan = jumlah permintaan × median Gemini Apps');
+    lines.push(`${quantity(requests)} × ${quantity(profiles.published.directMl)} mL = ${quantity(result.directMl)} mL`);
+  } else {
+    if (boundary === 'facility') {
+      lines.push(result.itWh == null ? 'Energi TI = N/A · PUE diperlukan.'
+        : `Energi TI = ${quantity(result.wh)} Wh ÷ ${quantity(pue)} = ${quantity(result.itWh)} Wh`);
+    } else {
+      lines.push(result.wh == null ? 'Energi fasilitas = N/A · PUE diperlukan.'
+        : `Energi fasilitas = ${quantity(result.itWh)} Wh × ${quantity(pue)} = ${quantity(result.wh)} Wh`);
+    }
+    lines.push(result.directMl == null ? 'Air langsung = N/A · perlu energi TI dan WUE langsung.'
+      : `Air langsung = ${quantity(result.itWh)} × ${quantity(onsite)} = ${quantity(result.directMl)} mL`);
+    lines.push(result.indirectMl == null ? 'Air tidak langsung = N/A · perlu energi fasilitas dan WUE tidak langsung.'
+      : `Air tidak langsung = ${quantity(result.wh)} × ${quantity(offsite)} = ${quantity(result.indirectMl)} mL`);
+    lines.push(result.totalMl == null ? 'Total = N/A · kedua jalur diperlukan.'
+      : `Total = ${quantity(result.directMl)} + ${quantity(result.indirectMl)} = ${quantity(result.totalMl)} mL`);
+  }
+  steps.replaceChildren(...lines.map(line => element('li', line)));
+  animation.hidden = false;
+  playSteps();
+}
+
+function clearResult() {
   output.hidden = share.hidden = true;
+  animation.hidden = true;
+  byId('water-result-empty').hidden = false;
+  for (const frame of playback) frame.cancel();
   error.textContent = '';
-});
+}
+
+byId('water-replay').addEventListener('click', playSteps);
+form.addEventListener('input', clearResult);
+form.addEventListener('reset', () => queueMicrotask(() => {
+  clearResult();
+  syncMethod();
+  syncProfile();
+}));
 method.addEventListener('change', syncMethod);
 profileSelect.addEventListener('change', syncProfile);
 form.addEventListener('submit', event => {
   event.preventDefault();
   try {
-    const result = estimate();
+    const calculation = estimate();
+    const { result } = calculation;
     const published = method.value === 'published';
     const values = [
       [published ? 'Air pendinginan · Gemini Apps' : 'Air langsung', result.directMl],
@@ -108,6 +161,8 @@ form.addEventListener('submit', event => {
     const source = byId('water-source').value.trim();
     if (!published && source) output.append(definition('Sumber faktor simulasi', source));
     output.hidden = false;
+    byId('water-result-empty').hidden = true;
+    renderSteps(calculation);
     share.hidden = !(result.totalMl > 0);
     if (!share.hidden) {
       const percent = result.directMl / result.totalMl * 100;
@@ -116,7 +171,7 @@ form.addEventListener('submit', event => {
         + '% · Air tidak langsung ' + format.format(100 - percent) + '%';
     }
   } catch (cause) {
-    output.hidden = share.hidden = true;
+    clearResult();
     error.textContent = cause.message;
   }
 });

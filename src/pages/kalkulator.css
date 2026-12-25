@@ -25,9 +25,15 @@
 .science-panel summary { cursor: pointer; font-weight: 600; }
 .science-panel .metric-calculator {
   margin-block: 1.5rem;
-  padding: clamp(1rem, 4vw, 1.75rem);
   scroll-margin-top: 7rem;
 }
+.water-result { min-width: 0; position: static; }
+.water-result .science-metrics { grid-template-columns: 1fr; }
+.water-result .science-metrics div { background: #fff; }
+.water-result .math-surface { min-height: 0; padding: .75rem; }
+.water-steps { padding-inline-start: 1.5rem; margin-block: .35rem 1rem; }
+.water-steps li { padding: .4rem; overflow-wrap: anywhere; }
+.water-steps li:last-child { background: #e1efd9; border-radius: .4rem; font-weight: 700; }
 .metric-calculator h3 { margin: 0 0 1rem; font-size: clamp(1.35rem, 3vw, 1.75rem); }
 .metric-formula { margin-top: 1.25rem; padding: 1rem; background: #f4f7f2; border-radius: .65rem; }
 .metric-formula h4 { margin: 0 0 .5rem; }

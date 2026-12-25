@@ -1,7 +1,9 @@
 <div id="ilmiah" class="science-panel">
-<section class="metric-calculator panel" id="hitung-air" aria-labelledby="judul-air">
-  <h2 id="judul-air">Konsumsi air</h2>
-  <form id="water-form">
+<section class="metric-calculator" id="hitung-air" aria-labelledby="judul-air">
+  <div class="page-heading"><h2 id="judul-air">CarbsCulator Air</h2><p>Estimasi konsumsi air dari penggunaan AI.</p></div>
+  <div class="calculator-layout calculator-full">
+  <form id="water-form" class="calculator-form panel">
+  <div class="panel-heading"><h3>Penggunaan AI</h3></div>
   <label>Metode air
     <select id="water-method">
       <option value="published">Referensi Gemini Apps</option>
@@ -29,17 +31,27 @@
       <div id="water-mix"></div>
     </details>
   </details>
-  <button class="button" type="submit">Hitung air</button>
+  <p id="water-error" class="form-error" role="alert"></p>
+  <div class="form-actions"><button class="button" type="submit">Hitung air <span aria-hidden="true">→</span></button><button class="button button-quiet" type="reset">Atur ulang</button></div>
+  </form>
+  <section class="result-panel water-result" aria-labelledby="water-result-title">
+  <h3 id="water-result-title">Hasil konsumsi air</h3>
+  <p id="water-result-empty">Isi metode dan jumlah permintaan untuk melihat estimasi.</p>
   <dl id="hasil-air" class="science-metrics" aria-live="polite" hidden></dl>
   <figure id="water-share" class="water-share" hidden>
     <div class="water-ring" aria-hidden="true"></div>
     <figcaption id="water-share-caption"></figcaption>
   </figure>
-  <p id="water-error" role="alert"></p>
   <div class="metric-formula">
     <h4>Rumus air</h4>
     <p data-formula-method="published">Air pendinginan (mL) = N × 0,26 mL. Air tidak langsung dan total lintas jalur tidak tersedia.</p>
     <p data-formula-method="benchmark" hidden>Air langsung (mL) = energi TI (Wh) × WUE langsung. Air tidak langsung (mL) = energi fasilitas (Wh) × WUE tidak langsung. Total = air langsung + air tidak langsung.</p>
+    <div id="water-animation" class="math-explorer math-explorer-compact" hidden>
+      <div class="math-surface">
+        <ol id="water-steps" class="water-steps" aria-label="Langkah perhitungan air"></ol>
+        <button id="water-replay" type="button" class="math-play" aria-label="Putar ulang perhitungan air">↻</button>
+      </div>
+    </div>
   </div>
   <details>
     <summary>Bagaimana konsumsi air dihitung?</summary>
@@ -48,6 +60,7 @@
     <p>Water footprint values are scientific estimates based on computational energy consumption, data center efficiency, cooling systems, and electricity water intensity. Actual water consumption may vary depending on infrastructure, geographical location, and operational conditions.</p>
     <p><a href="https://doi.org/10.1145/3724499">Li et al. (2025)</a> · <a href="https://oecd.ai/en/wonk/how-much-water-does-ai-consume">Ren (2023), OECD.AI</a> · <a href="https://doi.org/10.1016/j.resconrec.2025.108310">Lei et al. (2025)</a> · <a href="https://arxiv.org/html/2508.15734v1">Elsworth et al. (2025)</a></p>
   </details>
-  </form>
+  </section>
+  </div>
 </section>
 </div>

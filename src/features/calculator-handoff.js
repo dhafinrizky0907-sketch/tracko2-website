@@ -13,7 +13,7 @@ export function buildCalculatorUrl(counts) {
   if (!result.count) throw new RangeError('At least one activity is required.');
   const params = new URLSearchParams({ from: 'home' });
   for (const [id, count] of Object.entries(canonicalCounts(result))) params.set(id, String(count));
-  return `./kalkulator-edukasi.html?${params.toString()}#hasil`;
+  return `./kalkulator.html?${params.toString()}#hasil`;
 }
 
 export function parseCalculatorHandoff(search) {
