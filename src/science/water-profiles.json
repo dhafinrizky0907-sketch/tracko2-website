@@ -1,0 +1,31 @@
+[
+  {
+    "id": "custom",
+    "provider": "Skenario pengguna",
+    "model": null,
+    "region": null,
+    "pue": null,
+    "onsite": null,
+    "offsite": null,
+    "year": null,
+    "source": null,
+    "type": "Simulasi manual",
+    "boundary": "Energi TI atau fasilitas per permintaan",
+    "limitations": "Faktor dan lokasi berasal dari masukan pengguna."
+  },
+  {
+    "id": "google-fleet-2024",
+    "provider": "Google",
+    "model": null,
+    "region": "Armada pusat data global",
+    "pue": 1.09,
+    "onsite": 1.15,
+    "offsite": null,
+    "year": 2024,
+    "source": "https://arxiv.org/html/2508.15734v1#S3.SS3",
+    "pueSource": "https://www.datacenters.google/efficiency/",
+    "type": "PUE armada dan WUE air tawar terlapor",
+    "boundary": "PUE armada global dan WUE konsumsi pendinginan pusat data yang mendukung inferensi",
+    "limitations": "Agregat armada, bukan faktor satu lokasi atau model. Konsumsi air pembangkitan listrik tidak tersedia."
+  }
+]

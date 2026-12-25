@@ -35,3 +35,11 @@
 .metric-formula { margin-top: 1.25rem; padding: 1rem; background: #f4f7f2; border-radius: .65rem; }
 .metric-formula h4 { margin: 0 0 .5rem; }
 .metric-formula p { margin: 0; }
+.water-share { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; margin: 1rem 0; }
+.water-ring {
+  width: 95px; aspect-ratio: 1; border-radius: 50%;
+  background: conic-gradient(#245e4d var(--direct-share), #629fc1 0);
+  mask-image: radial-gradient(transparent 51%, #000 53%);
+}
+#water-history { display: grid; gap: .5rem; margin-block: 1rem; }
+#water-error:not(:empty) { color: #9a2929; }

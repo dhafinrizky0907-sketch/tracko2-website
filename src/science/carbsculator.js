@@ -19,7 +19,7 @@ export function calculateCarbonFootprint(kwh, ci) {
 }
 
 export function calculateWaterFootprint(itWh, facilityWh, onsite, offsite) {
-  const directMl = onsite == null ? null : itWh * onsite;
+  const directMl = itWh == null || onsite == null ? null : itWh * onsite;
   const indirectMl = offsite == null || facilityWh == null ? null : facilityWh * offsite;
   return { directMl, indirectMl, totalMl: directMl == null || indirectMl == null ? null : directMl + indirectMl };
 }

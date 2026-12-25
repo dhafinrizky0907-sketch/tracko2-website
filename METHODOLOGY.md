@@ -12,6 +12,14 @@ Jalankan `npm ci`, `npm run dev`, lalu buka `/kalkulator.html#ilmiah`. Gunakan `
 - **Perbandingan.** Penghematan sebelum overhead = asli − optimasi. Jika overhead energi fasilitas diisi, kurangi overhead dari selisih. Persentase bersih dibagi energi asli jika lebih besar dari nol. Selisih karbon dan air melaporkan potensi sebelum overhead. Metode benchmark dengan keluaran yang sama serta mode median Gemini tidak dapat mengukur dampak pemendekan input.
 - **Riwayat.** Penyimpanan lokal menyimpan metadata dan hasil ketika aktivitas ditandai selesai. Perbandingan tidak masuk riwayat. Akumulasi tiap metrik hanya ditampilkan jika seluruh aktivitas tersimpan memiliki nilai untuk metrik tersebut.
 
+## Kalkulator konsumsi air
+
+Kalkulator memakai keluaran energi CarbsCulator atau simulasi energi per permintaan dalam Wh, kWh, atau joule. Jika energi yang tersedia sudah mencakup fasilitas, energi TI diturunkan dengan membagi PUE. PUE tidak diterapkan dua kali. Konsumsi air listrik dapat dihitung sebagai rata-rata tertimbang intensitas menurut bauran pembangkit. Bobot memakai satuan yang sama, dan intensitas harus berupa konsumsi dalam L/kWh. Simulasi manual tidak ditambahkan ke riwayat. Grafik harian, mingguan, dan bulanan menggunakan catatan yang disimpan melalui konfirmasi aktivitas, dan menandai periode dengan data tidak lengkap sebagai N/A.
+
+Profil contoh Google memakai PUE armada tahun 2024 dan WUE konsumsi air tawar pusat data yang mendukung inferensi. Kedua angka adalah agregat dengan cakupan masing-masing. WUE listrik tidak tersedia pada profil ini. Dasar pemisahan jalur air juga dibahas dalam [Ren (2023), OECD.AI](https://oecd.ai/en/wonk/how-much-water-does-ai-consume) dan [laporan PUE Google](https://www.datacenters.google/efficiency/).
+
+Modul pembanding dapat menghitung selisih air untuk skenario dengan metode yang peka terhadap perubahan keluaran. Biaya optimasi diterapkan hanya jika tersedia. Panel EcoPrompt tetap di luar website sesuai perubahan sebelumnya.
+
 ## Referensi
 
 - Wilkins et al. (2024). [Offline Energy-Optimal LLM Serving](https://arxiv.org/abs/2407.04014). HotCarbon · prosiding. Regresi energi terhadap token dan perangkat.
