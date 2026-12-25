@@ -1,0 +1,183 @@
+{
+  "source": "https://tools.greenly.earth/ai-calculator/gb",
+  "trainingKwhPerMillion": 6.8e-9,
+  "manufacturingKgPerMillion": 1.318933176e-8,
+  "models": [
+    {
+      "id": "gpt-4.1",
+      "name": "GPT-4.1",
+      "billions": 1800,
+      "kwhPerRequest": 0.0122926
+    },
+    {
+      "id": "gpt-4",
+      "name": "GPT-4",
+      "billions": 1800,
+      "kwhPerRequest": 0.0120206
+    },
+    {
+      "id": "gpt-3",
+      "name": "GPT-3",
+      "billions": 100,
+      "kwhPerRequest": 0.0012426
+    },
+    {
+      "id": "gemini-2.5-pro",
+      "name": "Gemini 2.5 Pro",
+      "billions": 500,
+      "kwhPerRequest": 0.0034526
+    },
+    {
+      "id": "claude-sonnet-4",
+      "name": "Claude Sonnet 4",
+      "billions": 100,
+      "kwhPerRequest": 0.0007326
+    }
+  ],
+  "tasks": [
+    {
+      "id": "classification",
+      "name": "Klasifikasi teks",
+      "multiplier": 1,
+      "outputTokens": 1.4375
+    },
+    {
+      "id": "extractive-qa",
+      "name": "Tanya jawab ekstraktif",
+      "multiplier": 1,
+      "outputTokens": 2.03875
+    },
+    {
+      "id": "generation",
+      "name": "Generasi teks",
+      "multiplier": 1,
+      "outputTokens": 10.98875
+    },
+    {
+      "id": "summarization",
+      "name": "Ringkasan",
+      "multiplier": 1,
+      "outputTokens": 11.53
+    },
+    {
+      "id": "image-generation",
+      "name": "Generasi gambar",
+      "multiplier": 60,
+      "outputTokens": 0
+    },
+    {
+      "id": "image-classification",
+      "name": "Klasifikasi gambar",
+      "multiplier": 1,
+      "outputTokens": 0
+    },
+    {
+      "id": "detection",
+      "name": "Deteksi objek",
+      "multiplier": 1,
+      "outputTokens": 0
+    }
+  ],
+  "locations": [
+    {
+      "id": "US",
+      "name": "Amerika Serikat",
+      "gramsPerKwh": 403.6
+    },
+    {
+      "id": "FR",
+      "name": "Prancis",
+      "gramsPerKwh": 58
+    },
+    {
+      "id": "DE",
+      "name": "Jerman",
+      "gramsPerKwh": 394.2
+    },
+    {
+      "id": "GB",
+      "name": "Britania Raya",
+      "gramsPerKwh": 234
+    },
+    {
+      "id": "CA",
+      "name": "Kanada",
+      "gramsPerKwh": 152.4
+    },
+    {
+      "id": "AU",
+      "name": "Australia",
+      "gramsPerKwh": 717.5
+    },
+    {
+      "id": "CN",
+      "name": "Tiongkok",
+      "gramsPerKwh": 708.5
+    },
+    {
+      "id": "IN",
+      "name": "India",
+      "gramsPerKwh": 1003.1
+    },
+    {
+      "id": "JP",
+      "name": "Jepang",
+      "gramsPerKwh": 536.6
+    },
+    {
+      "id": "BR",
+      "name": "Brasil",
+      "gramsPerKwh": 97.5
+    },
+    {
+      "id": "IT",
+      "name": "Italia",
+      "gramsPerKwh": 298.8
+    },
+    {
+      "id": "ES",
+      "name": "Spanyol",
+      "gramsPerKwh": 176.9
+    },
+    {
+      "id": "NL",
+      "name": "Belanda",
+      "gramsPerKwh": 273.9
+    },
+    {
+      "id": "SE",
+      "name": "Swedia",
+      "gramsPerKwh": 25.9
+    },
+    {
+      "id": "NO",
+      "name": "Norwegia",
+      "gramsPerKwh": 21
+    },
+    {
+      "id": "DK",
+      "name": "Denmark",
+      "gramsPerKwh": 99.7
+    },
+    {
+      "id": "FI",
+      "name": "Finlandia",
+      "gramsPerKwh": 67.1
+    },
+    {
+      "id": "CH",
+      "name": "Swiss",
+      "gramsPerKwh": 111.8
+    },
+    {
+      "id": "AT",
+      "name": "Austria",
+      "gramsPerKwh": 204.5
+    },
+    {
+      "id": "BE",
+      "name": "Belgia",
+      "gramsPerKwh": 189
+    }
+  ]
+}

@@ -6,36 +6,28 @@
     </ol>
     <fieldset data-footprint-step>
       <legend>Pilih profil model</legend>
-      <label>Profil <select name="model"></select></label>
+      <label>Profil <select name="model" required><option value="">Pilih model</option></select></label>
       <p id="footprint-model-note"></p>
     </fieldset>
     <fieldset data-footprint-step hidden disabled>
-      <legend>Jenis tugas teks</legend>
-      <label>Tugas
-        <select name="task">
-          <option>Tanya jawab singkat</option><option>Ringkasan</option>
-          <option>Penulisan panjang</option><option>Klasifikasi teks</option>
-        </select>
-      </label>
-      <p>Jenis tugas memberi konteks pada hasil. Benchmark memakai jumlah token keluaran yang kamu masukkan.</p>
+      <legend>Jenis tugas</legend>
+      <label>Tugas <select name="task" required><option value="">Pilih jenis tugas</option></select></label>
+      <p id="footprint-task-note"></p>
     </fieldset>
     <fieldset data-footprint-step hidden disabled>
       <legend>Lokasi dan faktor listrik</legend>
-      <div id="footprint-grid-fields">
-        <label>Lokasi pusat data atau skenario <input name="region" maxlength="100" placeholder="Contoh: wilayah jaringan listrik"></label>
-        <label>PUE <input name="pue" type="number" min="1" max="10" step="any" required></label>
-        <label>Intensitas karbon listrik (g CO₂e/kWh) <input name="ci" type="number" min="0" max="100000" step="any" required></label>
-        <label>Sumber dan tahun faktor <input name="source" maxlength="250"></label>
-        <p>Gunakan faktor lokasi pusat data atau skenario yang kamu pilih.</p>
-      </div>
-      <p id="footprint-reference-location">Referensi Gemini memakai angka agregat dalam publikasi Google.</p>
+      <label>Lokasi pelatihan <select name="training" required><option value="">Pilih lokasi pelatihan</option></select></label>
+      <label>Lokasi inferensi <select name="inference" required><option value="">Pilih lokasi inferensi</option></select></label>
     </fieldset>
     <fieldset data-footprint-step hidden disabled>
       <legend>Volume penggunaan</legend>
-      <label>Permintaan per pengguna per hari <input name="daily" type="number" min="1" max="1000000" value="10" required></label>
-      <label>Jumlah pengguna <input name="users" type="number" min="1" max="1000000" value="1" required></label>
-      <label>Hari aktif pada periode ini <input name="days" type="number" min="1" max="366" value="30" required></label>
-      <label id="footprint-token-field">Rata-rata token keluaran per permintaan <input name="tokens" type="number" min="1" max="100000" required></label>
+      <label>Jumlah permintaan <input name="requests" type="number" min="1" step="1" value="1000" required></label>
+      <details>
+        <summary>Parameter token opsional</summary>
+        <label>Rata-rata token masukan <input name="inputTokens" type="number" min="0" step="1" value="0"></label>
+        <label>Rata-rata token keluaran <input name="outputTokens" type="number" min="0" step="1" value="0"></label>
+        <p>Versi Greenly yang diperiksa memiliki isian ini. Rumus hasilnya memakai faktor model dan pengali tugas, sehingga isian token tidak mengubah angka.</p>
+      </details>
     </fieldset>
     <p id="footprint-error" class="form-error" role="alert"></p>
     <div class="form-actions">
@@ -47,8 +39,9 @@
     <h2 id="footprint-result-title">Hasil CarbsCulator</h2>
     <p id="footprint-empty">Isi profil model dan volume penggunaan untuk menghitung estimasi.</p>
     <div id="footprint-summary" hidden>
-      <div class="result-total"><strong id="footprint-carbon"></strong><span>kg CO₂e per periode</span></div>
+      <div class="result-total"><strong id="footprint-carbon"></strong><span>kg CO₂e total</span></div>
       <p id="footprint-scope" class="result-caption"></p>
+      <div id="footprint-breakdown" class="breakdown" aria-label="Rincian emisi per tahap"></div>
       <dl id="footprint-metrics" class="breakdown"></dl>
       <button type="button" id="footprint-download" class="button button-quiet">Unduh ringkasan CSV</button>
     </div>
@@ -58,11 +51,11 @@
   <h2 id="method-heading">Metode perhitungan</h2>
   <div class="math-explorer math-explorer-compact">
     <div class="math-surface">
-      <p id="footprint-formula">Jumlah permintaan = permintaan harian × jumlah pengguna × hari aktif.</p>
+      <p id="footprint-formula">Emisi total = emisi pelatihan + emisi inferensi + emisi manufaktur.</p>
       <button type="button" class="math-play" id="footprint-replay" aria-label="Putar ulang langkah perhitungan" hidden>↻</button>
     </div>
   </div>
-  <p>Profil Gemini memakai median permintaan teks Mei 2025 dari studi Google, mengikuti cakupan emisi studi itu. Benchmark EcoLogits memakai profil simulasi H100 dan menghitung emisi listrik operasional dari kWh fasilitas × intensitas karbon.</p>
-  <p><a href="https://arxiv.org/html/2508.15734v1">Studi Gemini Apps</a> · <a href="https://ecologits.ai/latest/methodology/llm_inference/">Metodologi EcoLogits</a></p>
+  <p>Angka memakai koefisien dan asumsi dari kalkulator publik Greenly. Emisi per permintaan hanya mencakup inferensi. Total menambahkan estimasi pelatihan dan manufaktur satu kali.</p>
+  <p><a href="https://tools.greenly.earth/ai-calculator/gb">Sumber parameter dan metode · Greenly AI Calculator</a></p>
   <p><a href="./kalkulator-edukasi.html">Buka kalkulator edukasi berdasarkan aktivitas</a></p>
 </section>

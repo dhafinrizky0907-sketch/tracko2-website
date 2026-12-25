@@ -1,5 +1,5 @@
 import './footprint.css';
-import { profiles, estimateImpact, estimateBenchmarkEnergy, number } from '../science/carbsculator.js';
+import { data, estimateGreenly } from '../science/greenly-estimate.js';
 
 const byId = id => document.getElementById(id);
 const form = byId('footprint-form');
@@ -12,11 +12,14 @@ let step = 0;
 let report;
 let playback = [];
 
-field.model.add(new Option(profiles.published.label, profiles.published.id));
-for (const model of profiles.benchmark) field.model.add(new Option(model.label, model.id));
-
+for (const model of data.models) field.model.add(new Option(model.name, model.id));
+for (const task of data.tasks) field.task.add(new Option(task.name, task.id));
+for (const location of data.locations) {
+  const label = location.name + ' · ' + show(location.gramsPerKwh) + ' g CO₂e/kWh';
+  field.training.add(new Option(label, location.id));
+  field.inference.add(new Option(label, location.id));
+}
 function renderStep() {
-  const reference = field.model.value === profiles.published.id;
   for (const [index, section] of sections.entries()) section.disabled = section.hidden = index !== step;
   for (const [index, item] of progress.entries()) {
     if (index === step) item.setAttribute('aria-current', 'step');
@@ -25,13 +28,12 @@ function renderStep() {
   byId('footprint-back').hidden = step === 0;
   byId('footprint-next').hidden = step === 4;
   byId('footprint-next').textContent = step === 3 ? 'Hitung estimasi →' : 'Lanjut →';
-  byId('footprint-grid-fields').hidden = reference;
-  field.pue.disabled = field.ci.disabled = reference;
-  byId('footprint-reference-location').hidden = !reference;
-  byId('footprint-token-field').hidden = field.tokens.disabled = reference;
-  byId('footprint-model-note').textContent = reference
-    ? 'Median permintaan teks yang diterbitkan Google.'
-    : 'Simulasi model dense di GPU H100 menggunakan benchmark EcoLogits.';
+  const model = data.models.find(item => item.id === field.model.value);
+  const task = data.tasks.find(item => item.id === field.task.value);
+  byId('footprint-model-note').textContent = model
+    ? `${show(model.billions)} miliar parameter · ${show(model.kwhPerRequest)} kWh/permintaan dasar · ${data.trainingKwhPerMillion} kWh pelatihan per juta parameter.` : '';
+  byId('footprint-task-note').textContent = task
+    ? `Pengali energi ${show(task.multiplier)}× · rata-rata ${show(task.outputTokens)} token keluaran menurut Greenly.` : '';
 }
 
 function playFormula() {
@@ -44,39 +46,53 @@ function playFormula() {
 }
 
 function calculate() {
-  const daily = number(field.daily.value, 'permintaan harian', { min: 1, max: 1000000, integer: true });
-  const users = number(field.users.value, 'jumlah pengguna', { min: 1, max: 1000000, integer: true });
-  const days = number(field.days.value, 'hari aktif', { min: 1, max: 366, integer: true });
-  const requests = daily * users * days;
-  if (requests > 1000000) throw new Error('Kurangi volume. Satu skenario mendukung hingga 1.000.000 permintaan.');
-  const reference = field.model.value === profiles.published.id;
-  const model = profiles.benchmark.find(item => item.id === field.model.value);
-  const factors = { pue: field.pue.value, ci: field.ci.value };
-  const impact = estimateImpact({ method: reference ? 'published' : 'benchmark', model: field.model.value, output: field.tokens.value, requests, factors });
-  const energy = reference ? null : estimateBenchmarkEnergy(field.tokens.value, model.parameters);
-  const scope = reference ? 'Referensi publikasi Gemini Apps · Mei 2025' : 'Simulasi benchmark · emisi listrik operasional';
+  const requests = field.requests.valueAsNumber;
+  const result = estimateGreenly({
+    model: field.model.value, task: field.task.value,
+    training: field.training.value, inference: field.inference.value, requests
+  });
   const rows = [
-    ['Profil model', reference ? profiles.published.label : model.label],
-    ['Tugas', field.task.value], ['Cakupan', scope],
-    ['Lokasi / faktor listrik', reference ? 'Agregat Google' : field.region.value.trim() || 'Skenario pengguna'],
-    ['Sumber faktor', reference ? 'arXiv:2508.15734v1' : field.source.value.trim() || 'Faktor dari pengguna'],
-    ['Jumlah permintaan', requests], ['Energi fasilitas (kWh)', impact.kwh],
-    ['Energi per permintaan (Wh)', impact.wh / requests],
-    ['Emisi per permintaan (g CO₂e)', impact.carbonG / requests],
-    ['Emisi per periode (kg CO₂e)', impact.carbonG / 1000],
-    ['Emisi pelatihan terpisah', 'N/A'], ['Emisi manufaktur terpisah', 'N/A']
+    ['Model', result.profile.name], ['Tugas', result.activity.name],
+    ['Lokasi pelatihan', result.trainingGrid.name], ['Lokasi inferensi', result.inferenceGrid.name],
+    ['Jumlah permintaan', requests],
+    ['Energi pelatihan (kWh)', result.trainingEnergy],
+    ['Energi inferensi per permintaan (kWh)', result.inferenceUnitEnergy],
+    ['Energi inferensi total (kWh)', result.inferenceEnergy],
+    ['Energi total (kWh)', result.totalEnergy],
+    ['Emisi inferensi per permintaan (kg CO₂e)', result.perRequestCarbon],
+    ['Emisi total (kg CO₂e)', result.totalCarbon]
+  ];
+  const stages = [
+    ['Pelatihan', result.trainingCarbon],
+    ['Inferensi', result.inferenceCarbon],
+    ['Manufaktur', result.manufacturingCarbon]
   ];
   const steps = [
-    'Permintaan = ' + [daily, users, days].map(show).join(' × ') + ' = ' + show(requests),
-    reference
-      ? 'Energi fasilitas = ' + show(requests) + ' × ' + show(profiles.published.wh) + ' Wh = ' + show(impact.wh) + ' Wh'
-      : 'Energi fasilitas = ' + show(requests) + ' × ' + show(energy.itWh) + ' Wh TI × ' + show(Number(factors.pue)) + ' PUE = ' + show(impact.wh) + ' Wh',
-    reference
-      ? 'Emisi = ' + show(requests) + ' × ' + show(profiles.published.carbonG) + ' g CO₂e = ' + show(impact.carbonG) + ' g CO₂e'
-      : 'Emisi = ' + show(impact.kwh) + ' kWh × ' + show(Number(factors.ci)) + ' g CO₂e/kWh = ' + show(impact.carbonG) + ' g CO₂e'
+    `Pelatihan = ${show(result.parameterMillions)} juta parameter × ${data.trainingKwhPerMillion} kWh/juta × ${show(result.trainingGrid.gramsPerKwh / 1000)} kg CO₂e/kWh = ${show(result.trainingCarbon)} kg CO₂e`,
+    `Inferensi = ${show(result.profile.kwhPerRequest)} kWh × ${show(result.activity.multiplier)} × ${show(requests)} × ${show(result.inferenceGrid.gramsPerKwh / 1000)} kg CO₂e/kWh = ${show(result.inferenceCarbon)} kg CO₂e`,
+    `Manufaktur = ${show(result.parameterMillions)} juta parameter × ${data.manufacturingKgPerMillion} kg CO₂e/juta = ${show(result.manufacturingCarbon)} kg CO₂e`,
+    `Total = ${stages.map(([, amount]) => show(amount)).join(' + ')} = ${show(result.totalCarbon)} kg CO₂e`
   ];
-  byId('footprint-carbon').textContent = show(impact.carbonG / 1000);
-  byId('footprint-scope').textContent = scope;
+  byId('footprint-carbon').textContent = show(result.totalCarbon);
+  byId('footprint-scope').textContent = 'Estimasi berdasarkan parameter kalkulator Greenly.';
+  const breakdown = stages.map(([label, amount]) => {
+    const percentage = amount / result.totalCarbon * 100;
+    const row = document.createElement('div');
+    row.className = 'breakdown-row';
+    const name = document.createElement('span');
+    name.textContent = label;
+    const value = document.createElement('strong');
+    value.textContent = `${show(amount)} kg CO₂e · ${show(percentage)}%`;
+    const track = document.createElement('div');
+    track.className = 'breakdown-track';
+    track.setAttribute('aria-hidden', 'true');
+    const bar = document.createElement('span');
+    bar.style.width = percentage + '%';
+    track.append(bar);
+    row.append(name, value, track);
+    return row;
+  });
+  byId('footprint-breakdown').replaceChildren(...breakdown);
   byId('footprint-metrics').replaceChildren(...rows.map(([key, value]) => {
     const row = document.createElement('div');
     row.className = 'footprint-metric';
@@ -92,7 +108,7 @@ function calculate() {
     line.textContent = text;
     return line;
   }));
-  report = rows;
+  report = [...rows, ...stages.map(([label, amount]) => ['Emisi ' + label + ' (kg CO₂e)', amount])];
   byId('footprint-empty').hidden = true;
   byId('footprint-summary').hidden = false;
   byId('footprint-replay').hidden = false;
@@ -118,12 +134,13 @@ byId('footprint-back').addEventListener('click', () => {
   renderStep();
 });
 field.model.addEventListener('change', renderStep);
+field.task.addEventListener('change', renderStep);
 form.addEventListener('input', () => {
   if (!report) return;
   report = null;
   byId('footprint-empty').hidden = false;
   byId('footprint-summary').hidden = byId('footprint-replay').hidden = true;
-  byId('footprint-formula').textContent = 'Jumlah permintaan = permintaan harian × jumlah pengguna × hari aktif.';
+  byId('footprint-formula').textContent = 'Emisi total = emisi pelatihan + emisi inferensi + emisi manufaktur.';
 });
 byId('footprint-replay').addEventListener('click', playFormula);
 byId('footprint-download').addEventListener('click', () => {
