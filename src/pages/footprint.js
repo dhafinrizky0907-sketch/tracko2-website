@@ -1,23 +1,29 @@
 import './footprint.css';
 import { data, estimateGreenly } from '../science/greenly-estimate.js';
+import { translate } from '../i18n/index.js';
 
 const byId = id => document.getElementById(id);
 const form = byId('footprint-form');
 const field = form.elements;
 const sections = [...form.querySelectorAll('[data-footprint-step]')];
 const progress = [...form.querySelectorAll('.footprint-progress li')];
-const format = new Intl.NumberFormat(document.documentElement.lang || 'id', { maximumSignificantDigits: 6 });
+let format;
 const show = value => format.format(value);
+const t = value => translate(value, document.documentElement.lang);
 let step = 0;
 let report;
 let playback = [];
 
 for (const model of data.models) field.model.add(new Option(model.name, model.id));
-for (const task of data.tasks) field.task.add(new Option(task.name, task.id));
-for (const location of data.locations) {
-  const label = location.name + ' · ' + show(location.gramsPerKwh) + ' g CO₂e/kWh';
-  field.training.add(new Option(label, location.id));
-  field.inference.add(new Option(label, location.id));
+function localizeOptions() {
+  format = new Intl.NumberFormat(document.documentElement.lang || 'id', { maximumSignificantDigits: 6 });
+  for (const [select, items] of [[field.task, data.tasks], [field.training, data.locations], [field.inference, data.locations]]) {
+    const selected = select.value;
+    select.replaceChildren(select.options[0], ...items.map(item => new Option(
+      t(item.name) + (item.gramsPerKwh == null ? '' : ' · ' + show(item.gramsPerKwh) + ' g CO₂e/kWh'), item.id
+    )));
+    select.value = selected;
+  }
 }
 function renderStep() {
   for (const [index, section] of sections.entries()) section.disabled = section.hidden = index !== step;
@@ -27,13 +33,13 @@ function renderStep() {
   }
   byId('footprint-back').hidden = step === 0;
   byId('footprint-next').hidden = step === 4;
-  byId('footprint-next').textContent = step === 3 ? 'Hitung estimasi →' : 'Lanjut →';
+  byId('footprint-next').textContent = t(step === 3 ? 'Hitung estimasi →' : 'Lanjut →');
   const model = data.models.find(item => item.id === field.model.value);
   const task = data.tasks.find(item => item.id === field.task.value);
   byId('footprint-model-note').textContent = model
-    ? `${show(model.billions)} miliar parameter · ${show(model.kwhPerRequest)} kWh/permintaan dasar · ${data.trainingKwhPerMillion} kWh pelatihan per juta parameter.` : '';
+    ? translate('{params} miliar parameter · {energy} kWh/permintaan dasar · {training} kWh pelatihan per juta parameter.', document.documentElement.lang, { params: show(model.billions), energy: show(model.kwhPerRequest), training: data.trainingKwhPerMillion }) : '';
   byId('footprint-task-note').textContent = task
-    ? `Pengali energi ${show(task.multiplier)}× · rata-rata ${show(task.outputTokens)} token keluaran menurut Greenly.` : '';
+    ? translate('Pengali energi {factor}× · rata-rata {tokens} token keluaran menurut Greenly.', document.documentElement.lang, { factor: show(task.multiplier), tokens: show(task.outputTokens) }) : '';
 }
 
 function playFormula() {
@@ -45,7 +51,7 @@ function playFormula() {
       { delay: index * 380, duration: 310, fill: 'backwards' }));
 }
 
-function calculate() {
+function calculate(animate = true) {
   const requests = field.requests.valueAsNumber;
   const result = estimateGreenly({
     model: field.model.value, task: field.task.value,
@@ -68,19 +74,19 @@ function calculate() {
     ['Manufaktur', result.manufacturingCarbon]
   ];
   const steps = [
-    `Pelatihan = ${show(result.parameterMillions)} juta parameter × ${data.trainingKwhPerMillion} kWh/juta × ${show(result.trainingGrid.gramsPerKwh / 1000)} kg CO₂e/kWh = ${show(result.trainingCarbon)} kg CO₂e`,
-    `Inferensi = ${show(result.profile.kwhPerRequest)} kWh × ${show(result.activity.multiplier)} × ${show(requests)} × ${show(result.inferenceGrid.gramsPerKwh / 1000)} kg CO₂e/kWh = ${show(result.inferenceCarbon)} kg CO₂e`,
-    `Manufaktur = ${show(result.parameterMillions)} juta parameter × ${data.manufacturingKgPerMillion} kg CO₂e/juta = ${show(result.manufacturingCarbon)} kg CO₂e`,
+    `${t('Pelatihan')} = ${show(result.parameterMillions)} × ${data.trainingKwhPerMillion} × ${show(result.trainingGrid.gramsPerKwh / 1000)} = ${show(result.trainingCarbon)} kg CO₂e`,
+    `${t('Inferensi')} = ${show(result.profile.kwhPerRequest)} × ${show(result.activity.multiplier)} × ${show(requests)} × ${show(result.inferenceGrid.gramsPerKwh / 1000)} = ${show(result.inferenceCarbon)} kg CO₂e`,
+    `${t('Manufaktur')} = ${show(result.parameterMillions)} × ${data.manufacturingKgPerMillion} = ${show(result.manufacturingCarbon)} kg CO₂e`,
     `Total = ${stages.map(([, amount]) => show(amount)).join(' + ')} = ${show(result.totalCarbon)} kg CO₂e`
   ];
   byId('footprint-carbon').textContent = show(result.totalCarbon);
-  byId('footprint-scope').textContent = 'Estimasi berdasarkan parameter kalkulator Greenly.';
+  byId('footprint-scope').textContent = t('Estimasi berdasarkan parameter kalkulator Greenly.');
   const breakdown = stages.map(([label, amount]) => {
     const percentage = amount / result.totalCarbon * 100;
     const row = document.createElement('div');
     row.className = 'breakdown-row';
     const name = document.createElement('span');
-    name.textContent = label;
+    name.textContent = t(label);
     const value = document.createElement('strong');
     value.textContent = `${show(amount)} kg CO₂e · ${show(percentage)}%`;
     const track = document.createElement('div');
@@ -98,8 +104,8 @@ function calculate() {
     row.className = 'footprint-metric';
     const dt = document.createElement('dt');
     const dd = document.createElement('dd');
-    dt.textContent = key;
-    dd.textContent = typeof value === 'number' ? show(value) : value;
+    dt.textContent = t(key);
+    dd.textContent = typeof value === 'number' ? show(value) : t(value);
     row.append(dt, dd);
     return row;
   }));
@@ -112,8 +118,10 @@ function calculate() {
   byId('footprint-empty').hidden = true;
   byId('footprint-summary').hidden = false;
   byId('footprint-replay').hidden = false;
-  byId('hasil').focus();
-  playFormula();
+  if (animate) {
+    byId('footprint-result').focus();
+    playFormula();
+  }
 }
 
 form.addEventListener('submit', event => {
@@ -140,7 +148,7 @@ form.addEventListener('input', () => {
   report = null;
   byId('footprint-empty').hidden = false;
   byId('footprint-summary').hidden = byId('footprint-replay').hidden = true;
-  byId('footprint-formula').textContent = 'Emisi total = emisi pelatihan + emisi inferensi + emisi manufaktur.';
+  byId('footprint-formula').textContent = t('Emisi total = emisi pelatihan + emisi inferensi + emisi manufaktur.');
 });
 byId('footprint-replay').addEventListener('click', playFormula);
 byId('footprint-download').addEventListener('click', () => {
@@ -158,4 +166,10 @@ byId('footprint-download').addEventListener('click', () => {
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
+document.addEventListener('tracko2:locale', () => {
+  localizeOptions();
+  renderStep();
+  if (report) calculate(false);
+});
+localizeOptions();
 renderStep();

@@ -1,4 +1,4 @@
-#footprint-form [hidden], #hasil [hidden], #metode [hidden] { display: none !important; }
+#footprint-form [hidden], #footprint-result [hidden], #footprint-replay[hidden] { display: none !important; }
 .footprint-progress { display: flex; flex-wrap: wrap; gap: .35rem .75rem; list-style: none; margin: 0 0 1rem; padding: 0; color: var(--muted); }
 .footprint-progress [aria-current=step] { font-weight: 700; color: var(--forest); border-bottom: 2px solid var(--forest); }
 #footprint-form fieldset { min-width: 0; border: 0; padding: 0; margin: 0; }
