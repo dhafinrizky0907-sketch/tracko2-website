@@ -17,15 +17,12 @@
   color: inherit;
   font: inherit;
 }
-.science-panel .science-check { display: flex; align-items: center; gap: .55rem; margin-block: .75rem; }
-.science-actions { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin-block: 1rem; }
-.science-actions a { color: var(--forest); text-underline-offset: 3px; }
-.science-panel button:disabled { opacity: .6; }
+#water-form > label { margin-block: .75rem; }
+#water-form > button { margin-top: 1rem; }
+#water-advanced fieldset { grid-column: 1 / -1; min-width: 0; border: 1px solid var(--line); }
 .science-metrics div { padding: 1rem; background: #e9f1e6; border: 1px solid #d9e5d4; border-radius: .65rem; }
 .science-metrics dd { margin: .35rem 0 0; font-size: 1.5rem; font-weight: 700; overflow-wrap: anywhere; }
-.science-panel meter { width: 100%; }
 .science-panel summary { cursor: pointer; font-weight: 600; }
-#science-days { display: grid; gap: .5rem; margin-block: 1rem; }
 .science-panel .metric-calculator {
   margin-block: 1.5rem;
   padding: clamp(1rem, 4vw, 1.75rem);
@@ -41,5 +38,4 @@
   background: conic-gradient(#245e4d var(--direct-share), #629fc1 0);
   mask-image: radial-gradient(transparent 51%, #000 53%);
 }
-#water-history { display: grid; gap: .5rem; margin-block: 1rem; }
 #water-error:not(:empty) { color: #9a2929; }

@@ -6,7 +6,7 @@ import { loadingHead, loadingBody } from './src/build/loading.js';
 import { buildSharedMetadata } from './src/build/site-metadata.js';
 import scientificReferences from './src/science/scientific-references.json' with { type: 'json' };
 
-const routes = { index: 'home', home: 'home', kalkulator: 'calculator', edukasi: 'education', referensi: 'references', game: 'game', android: 'android', login: 'login', dashboard: 'dashboard' };
+const routes = { index: 'home', home: 'home', kalkulator: 'calculator', 'kalkulator-edukasi': 'calculator', edukasi: 'education', referensi: 'references', game: 'game', android: 'android', login: 'login', dashboard: 'dashboard' };
 const fragments = new Set(['header', 'footer', 'icons', 'calculator', 'calculator-trial', 'team', 'journey', 'education', 'education-preview', 'education-concepts', 'education-principles', 'formula', 'calculation-formula', 'hero-app-preview', 'app-phone-preview', 'home-hero', 'home-services', 'home-calculator', 'home-games', 'science']);
 const escapeHtml = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const referenceList = () => '<ol>' + scientificReferences.map(ref =>
