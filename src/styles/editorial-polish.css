@@ -1,0 +1,18 @@
+/* Keep the page hierarchy calm and consistent across the site. */
+.section-heading h2, .page-heading h1, .page-heading h2 { line-height: 1.12; text-wrap: balance; }
+.section-heading p, .page-heading p { max-width: 62ch; line-height: 1.7; }
+.home-services-intro { margin-top: .65rem; color: var(--muted); font-size: .9rem; }
+.home-services > .section-heading { margin-bottom: 2rem; }
+.home-service, .education-preview-concept, .research-card { box-shadow: 0 8px 24px #103f350b; }
+.home-service:hover, .education-preview-concept:hover, .research-card:hover { box-shadow: 0 14px 30px #103f3517; }
+.button { font-size: .82rem; letter-spacing: 0; }
+.button:focus-visible, .text-link:focus-visible { outline-offset: 3px; }
+.education-intro-description, .welcome-description { text-wrap: pretty; }
+@media (max-width: 680px) {
+  .home-services > .section-heading { margin-bottom: 1rem; }
+  .home-services-intro { max-width: 29ch; margin-inline: auto; }
+  .education-page .education-intro { padding-block: 2rem 2.75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-service, .education-preview-concept, .research-card { transition: none; }
+}

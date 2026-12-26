@@ -19,6 +19,7 @@ import { englishActivities, englishArticles, englishReferences } from './content
 // Indonesian source text is the key. Keep translations as plain text, never HTML.
 // Entries cover text nodes separately so links, <br>, icons, and SVG remain intact.
 export const uiTranslations = {
+  'Coba tebak mana yang lebih besar dampaknya, lalu lihat penjelasan di balik jawabannya.': 'Guess which has a bigger impact, then see the reasoning behind the answer.',
   'Tutup materi': 'Close reading',
   'Contoh rak server di pusat data NERSC.': 'Server racks at the NERSC data center.',
   'Menara pendingin di pusat data NERSC': 'Cooling tower at the NERSC data center',

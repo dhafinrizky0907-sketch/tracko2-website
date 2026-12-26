@@ -16,6 +16,7 @@ import './styles/footer.css';
 import './styles/no-separators.css';
 import './styles/account.css';
 import './styles/ui-polish.css';
+import './styles/editorial-polish.css';
 import './styles/energy-v2.css';
 import Alpine from 'alpinejs';
 import calculator from './features/calculator.js';
