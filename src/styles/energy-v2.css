@@ -23,13 +23,26 @@
 .energy-metrics > div { display: grid; gap: .4rem; padding: .9rem; background: #fff; border: 1px solid #d3dfce; border-radius: 12px; }
 .energy-metrics span { font-size: .82rem; color: #526a56; }
 .energy-metrics strong { font-size: clamp(1rem, 2vw, 1.35rem); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.energy-math { min-height: 145px; padding: 1rem; border-radius: 12px; }
-.energy-math-top { display: flex; align-items: center; justify-content: space-between; font-weight: 600; }
-.energy-equation { font-family: var(--display); font-size: clamp(1.25rem, 2.3vw, 1.8rem); min-height: 2.6rem; margin-top: .55rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.energy-progress { display: flex; gap: .4rem; margin: .6rem 0; }
-.energy-progress span { flex: 1; height: 4px; background: #cbdac8; border-radius: 99px; transition: background .25s; }
-.energy-progress span.active { background: #246b50; }
-.energy-math p { margin: 0; color: #526a56; }
+.energy-formula-section { margin-top: clamp(3rem, 6vw, 5rem); }
+.energy-formula { margin-block: 1rem; }
+.energy-formula-surface { min-height: 300px; padding: 3.5rem 2rem 2rem; }
+.energy-formula-counter { color: #61775a; font-size: .78rem; font-weight: 700; letter-spacing: .1em; }
+.energy-formula-stage { display: grid; place-items: center; width: 100%; min-height: 130px; text-align: center; }
+.energy-formula-symbolic, .energy-formula-frame { grid-area: 1 / 1; }
+.energy-formula-symbolic { font-family: var(--display); font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1.2; }
+.energy-formula-symbolic sub { font-family: inherit; font-size: .45em; }
+.energy-formula-frame { display: grid; justify-items: center; gap: .5rem; max-width: 100%; }
+.energy-formula-step { font-size: .82rem; color: #547356; font-weight: 600; }
+.energy-formula-equation { font-family: var(--display); font-size: clamp(1.55rem, 4vw, 3rem); font-weight: 500; line-height: 1.25; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.energy-formula-progress { display: flex; width: min(100%, 450px); gap: .5rem; margin: .45rem auto 0; }
+.energy-formula-progress span { flex: 1; height: 5px; background: #cfdfc9; border-radius: 99px; transition: background .3s, box-shadow .3s; }
+.energy-formula-progress span.active { background: #3c9068; box-shadow: 0 0 0 3px #3c906822; }
+.energy-formula-hint { margin: .8rem 0 0; color: #61775a; font-size: .8rem; text-align: center; }
+.energy-frame-enter { transition: opacity .3s ease, transform .3s ease; }
+.energy-frame-leave { transition: opacity .18s ease, transform .18s ease; }
+.energy-frame-hidden { opacity: 0; transform: translateY(9px); }
+.energy-frame-visible { opacity: 1; transform: translateY(0); }
+.energy-formula .math-play:disabled { cursor: not-allowed; opacity: .5; }
 .energy-comparison { margin-block: 1.5rem; }
 .energy-comparison h4 { margin-bottom: 1rem; }
 .energy-bar-row { display: grid; grid-template-columns: 5rem minmax(0, 1fr) 5.5rem; align-items: center; gap: .6rem; margin-block: .65rem; font-size: .83rem; }
@@ -39,5 +52,5 @@
 .energy-method dl { display: grid; gap: .6rem; }
 .energy-method dl div { display: flex; justify-content: space-between; gap: .8rem; border-bottom: 1px solid #d3dfce; padding-bottom: .5rem; }
 .energy-method dd { margin: 0; text-align: right; }
-@media (max-width: 650px) { .energy-category-grid { grid-template-columns: 1fr; } .energy-category { min-height: 0; } .energy-bar-row { grid-template-columns: 4.5rem minmax(0, 1fr) 5rem; } }
-@media (prefers-reduced-motion: reduce) { .energy-category, .energy-bar-track i, .energy-progress span { transition: none; } }
+@media (max-width: 650px) { .energy-category-grid { grid-template-columns: 1fr; } .energy-category { min-height: 0; } .energy-bar-row { grid-template-columns: 4.5rem minmax(0, 1fr) 5rem; } .energy-formula-surface { min-height: 260px; padding-inline: 1rem; } }
+@media (prefers-reduced-motion: reduce) { .energy-category, .energy-bar-track i, .energy-formula-progress span, .energy-frame-enter, .energy-frame-leave { transition: none !important; } }

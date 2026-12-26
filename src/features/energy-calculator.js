@@ -60,7 +60,7 @@ export default () => ({
       this.error = '';
       this.displayWh = 0;
       this.play();
-      this.$nextTick(() => this.$refs.result?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
+      this.$nextTick(() => this.$refs.formula?.scrollIntoView({ behavior: 'smooth', block: 'center' }));
     } catch (error) { this.error = error.message; }
   },
   play() {
@@ -74,10 +74,10 @@ export default () => ({
       next += 1;
       this.stage = next;
       if (next === 3) { clearInterval(this.timer); this.timer = null; this.playing = false; }
-    }, 850);
+    }, 1000);
     const start = performance.now();
     const animate = now => {
-      const progress = Math.min(1, (now - start) / 2550);
+      const progress = Math.min(1, (now - start) / 3000);
       this.displayWh = this.result.totalWh * (1 - (1 - progress) ** 3);
       if (progress < 1) this.frame = requestAnimationFrame(animate);
     };
