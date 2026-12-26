@@ -13,7 +13,7 @@ export function loginForm() {
       if (this.busy) return;
       this.error = '';
       if (this.mode === 'register' && this.password !== this.confirmPassword) {
-        this.error = this.$store.i18n.locale === 'en' ? 'Passwords do not match.' : 'Kata sandi belum sama.'; return;
+        this.error = this.$store.i18n.t('Kata sandi belum sama.'); return;
       }
       this.busy = true;
       try {
@@ -35,11 +35,11 @@ export function activityDashboard() {
     get hasNextPage() { return this.offset + (this.data?.events.length ?? 0) < (this.data?.total_events ?? 0); },
     get serverEndpoint() { return this.data?.server_endpoint ?? location.origin; },
     code: '', codeExpires: null, pairing: false, pairError: '', revoking: '',
-    get en() { return this.$store.i18n.locale === 'en'; },
+    t(text) { return this.$store.i18n.t(text); },
     get connectedText() {
-      return this.connection === 'online' ? (this.en ? 'Automatic updates on' : 'Pembaruan otomatis aktif')
-        : this.connection === 'offline' ? (this.en ? 'Reconnecting… showing last received data' : 'Menghubungkan kembali… menampilkan data terakhir')
-          : (this.en ? 'Connecting…' : 'Menghubungkan…');
+      return this.t(this.connection === 'online' ? 'Pembaruan otomatis aktif'
+        : this.connection === 'offline' ? 'Menghubungkan kembali… menampilkan data terakhir'
+          : 'Menghubungkan…');
     },
     init() {
       this.$watch('$store.account.ready', () => this.checkSession());
@@ -89,18 +89,17 @@ export function activityDashboard() {
       finally { this.pairing = false; }
     },
     async revoke(device) {
-      if (!confirm(this.en ? 'Disconnect this phone and delete its uploaded activities?' : 'Putuskan ponsel ini dan hapus aktivitas yang telah diunggah?')) return;
+      if (!confirm(this.t('Putuskan ponsel ini dan hapus aktivitas yang telah diunggah?'))) return;
       this.revoking = device.id;
       try { await accountApi(`/v1/devices/${device.id}`, 'DELETE'); await this.refresh(); }
       catch (error) { this.error = error.message; }
       finally { this.revoking = ''; }
     },
     category(key) {
-      const names = this.en ? { chat: 'Short chat', summary: 'Summarisation', longText: 'Long writing', image: 'Image generation', unclassified: 'Unclassified' }
-        : { chat: 'Chat singkat', summary: 'Ringkasan', longText: 'Tulisan panjang', image: 'Pembuatan gambar', unclassified: 'Belum dikategorikan' };
-      return names[key] ?? key;
+      const names = { chat: 'Chat singkat', summary: 'Ringkasan', longText: 'Tulisan panjang', image: 'Pembuatan gambar', unclassified: 'Belum dikategorikan' };
+      return this.t(names[key] ?? key);
     },
-    formatDate(value) { return new Date(value).toLocaleString(this.en ? 'en-GB' : 'id-ID', { dateStyle: 'medium', timeStyle: 'short' }); },
+    formatDate(value) { return new Date(value).toLocaleString(this.$store.i18n.locale === 'zh-CN' ? 'zh-CN' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short' }); },
     destroy() { disposed = true; clearTimeout(timer); document.removeEventListener('visibilitychange', this.wake); window.removeEventListener('online', this.wake); }
   };
 }

@@ -1,4 +1,10 @@
 export const accountMessages = {
+  'Kata sandi belum sama.': 'Passwords do not match.',
+  'Pembaruan otomatis aktif': 'Automatic updates on',
+  'Menghubungkan kembali… menampilkan data terakhir': 'Reconnecting… showing last received data',
+  'Putuskan ponsel ini dan hapus aktivitas yang telah diunggah?': 'Disconnect this phone and delete its uploaded activities?',
+  'Chat singkat': 'Short chat', 'Ringkasan': 'Summarisation', 'Tulisan panjang': 'Long writing',
+  'Pembuatan gambar': 'Image generation', 'Belum dikategorikan': 'Unclassified',
   'Minimal 12 karakter': 'At least 12 characters',
   'Terdeteksi otomatis': 'Automatically detected',
   'Hubungkan ponsel dan aktifkan deteksi otomatis di aplikasi TraCkO₂. Aktivitas akan muncul setelah tersinkronisasi.': 'Connect your phone and enable automatic detection in TraCkO₂. Activity appears after synchronization.',

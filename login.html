@@ -20,7 +20,7 @@
         <label for="account-email">Email</label><input id="account-email" name="email" type="email" autocomplete="username" maxlength="254" x-model="email" required>
         <label for="account-password" x-text="$t('Kata sandi')">Kata sandi</label><div class="password-field"><input id="account-password" name="password" :type="showPassword ? 'text' : 'password'" :autocomplete="mode === 'register' ? 'new-password' : 'current-password'" minlength="12" maxlength="256" x-model="password" aria-describedby="password-help" required><button type="button" @click="showPassword = !showPassword" :aria-pressed="showPassword" x-text="showPassword ? $t('Sembunyikan') : $t('Tampilkan')"></button></div><p id="password-help" class="small muted" x-text="$t('Minimal 12 karakter')">Minimal 12 karakter</p>
         <template x-if="mode === 'register'"><div class="confirm-field"><label for="confirm-password" x-text="$t('Ulangi kata sandi')">Ulangi kata sandi</label><input id="confirm-password" name="confirmPassword" :type="showPassword ? 'text' : 'password'" autocomplete="new-password" x-model="confirmPassword" required></div></template>
-        <p class="account-error" role="alert" x-show="error" x-text="error" x-cloak></p><button class="button" type="submit" :disabled="busy" x-text="busy ? $t('Menghubungkan…') : mode === 'register' ? $t('Buat akun') : $t('Masuk')"></button>
+        <p class="account-error" role="alert" x-show="error" x-text="$t(error)" x-cloak></p><button class="button" type="submit" :disabled="busy" x-text="busy ? $t('Menghubungkan…') : mode === 'register' ? $t('Buat akun') : $t('Masuk')"></button>
       </form>
     </section>
   </div><noscript><p>Aktifkan JavaScript untuk masuk ke akun TraCkO₂.</p></noscript>
