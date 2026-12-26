@@ -1,4 +1,6 @@
 export const androidMessages = {
+  'Versi 0.6.0 · Android 8.0+ · Debug APK': 'Version 0.6.0 · Android 8.0+ · Debug APK',
+  'Pilih model, panjang dan jumlah permintaan, serta negara pusat data di CarbsCulator V2. Energi dikonversi ke kWh lalu dikalikan CIF negara dalam g CO₂e/kWh. Hasilnya merupakan estimasi berdasarkan data penelitian.': 'Select the model, request length and count, and data center country in CarbsCulator V2. Energy is converted to kWh and multiplied by the country CIF in g CO₂e/kWh. Results are research-based estimates.',
   'App': 'App',
   'Lihat aplikasi TraCkO₂': 'Explore the TraCkO₂ app',
   'Jelajahi aplikasi': 'Explore the app',

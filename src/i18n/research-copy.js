@@ -1,4 +1,6 @@
 export const researchChinese = {
+  'Versi 0.6.0 · Android 8.0+ · Debug APK': '版本 0.6.0 · Android 8.0+ · 调试 APK',
+  'Pilih model, panjang dan jumlah permintaan, serta negara pusat data di CarbsCulator V2. Energi dikonversi ke kWh lalu dikalikan CIF negara dalam g CO₂e/kWh. Hasilnya merupakan estimasi berdasarkan data penelitian.': '在 CarbsCulator V2 中选择模型、请求长度和次数及数据中心所在国家。将能耗换算为 kWh，再乘以国家排放系数（g CO₂e/kWh）。结果基于研究数据估算。',
   'Jelajahi hubungan antara kecerdasan buatan dan lingkungan lewat materi, data riset, serta aktivitas interaktif.': '通过课程、研究数据和互动活动，探索人工智能与环境之间的关系。',
   'Sekarang kamu sudah mengenal hubungan AI dengan listrik, emisi, dan air. Uji pemahamanmu lewat tiga game: bandingkan energi, pilih cara yang sesuai, dan tebak estimasi air.': '你已经了解 AI 与电力、排放和水的关系。通过三个游戏检验理解：比较能耗、选择合适的方法并估算用水量。',
   'Hitung estimasi emisi dari aktivitas AI.': '估算 AI 活动产生的排放量。',
