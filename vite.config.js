@@ -10,10 +10,12 @@ import scientificReferences from './src/science/scientific-references.json' with
 const routes = { index: 'home', home: 'home', kalkulator: 'calculator', 'kalkulator-edukasi': 'calculator', edukasi: 'education', referensi: 'references', game: 'game', android: 'android', login: 'login', dashboard: 'dashboard' };
 const fragments = new Set(['header', 'footer', 'icons', 'calculator', 'energy-v2', 'calculator-trial', 'team', 'journey', 'education', 'education-preview', 'education-concepts', 'education-principles', 'formula', 'calculation-formula', 'hero-app-preview', 'app-phone-preview', 'home-hero', 'home-services', 'home-calculator', 'home-games', 'science', 'footprint']);
 const escapeHtml = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
-const referenceList = () => '<ol>' + scientificReferences.map(ref =>
-  '<li><a href="' + escapeHtml(ref.url) + '">' + escapeHtml(ref.title) + '</a> · ' +
-  escapeHtml([ref.author, ref.year, ref.type, ref.relevance].filter(Boolean).join(' · ')) + '</li>'
-).join('') + '</ol>';
+const referenceList = () => '<ol>' + scientificReferences.map(ref => {
+  const [venue, kind] = ref.type.split(' · ');
+  const type = kind ? escapeHtml(venue) + ' · <span>' + escapeHtml(kind) + '</span>' : '<span>' + escapeHtml(venue) + '</span>';
+  return '<li><a href="' + escapeHtml(ref.url) + '">' + escapeHtml(ref.title) + '</a> · ' +
+    escapeHtml([ref.author, ref.year].filter(Boolean).join(' · ')) + ' · ' + type + ' · <span>' + escapeHtml(ref.relevance) + '</span></li>';
+}).join('') + '</ol>';
 const apiProxy = Object.fromEntries(['/auth', '/v1'].map(path => [path, { target: process.env.TRACKO2_API_TARGET || 'http://127.0.0.1:8787', changeOrigin: Boolean(process.env.TRACKO2_API_TARGET) }]));
 
 export default defineConfig({

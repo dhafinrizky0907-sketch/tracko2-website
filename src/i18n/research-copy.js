@@ -1,4 +1,8 @@
 export const researchChinese = {
+  'Jelajahi hubungan antara kecerdasan buatan dan lingkungan lewat materi, data riset, serta aktivitas interaktif.': '通过课程、研究数据和互动活动，探索人工智能与环境之间的关系。',
+  'Sekarang kamu sudah mengenal hubungan AI dengan listrik, emisi, dan air. Uji pemahamanmu lewat tiga game: bandingkan energi, pilih cara yang sesuai, dan tebak estimasi air.': '你已经了解 AI 与电力、排放和水的关系。通过三个游戏检验理解：比较能耗、选择合适的方法并估算用水量。',
+  'Hitung estimasi emisi dari aktivitas AI.': '估算 AI 活动产生的排放量。',
+  'Buku Panduan Kalkulator Hijau 2026': '2026 年绿色计算器指南',
   'Pustaka penelitian': '研究资料库',
   'Baca sumber di balik datanya.': '阅读数据背后的研究来源。',
   'Jelajahi jurnal, prosiding, laporan, dan panduan yang digunakan dalam materi edukasi serta perhitungan CarbsCulator.': '浏览教育内容和 CarbsCulator 计算所用的期刊论文、会议论文、报告与指南。',
@@ -31,6 +35,10 @@ export const researchChinese = {
 };
 
 export const researchEnglish = {
+  'Jelajahi hubungan antara kecerdasan buatan dan lingkungan lewat materi, data riset, serta aktivitas interaktif.': 'Explore the link between AI and the environment through lessons, research data, and interactive activities.',
+  'Sekarang kamu sudah mengenal hubungan AI dengan listrik, emisi, dan air. Uji pemahamanmu lewat tiga game: bandingkan energi, pilih cara yang sesuai, dan tebak estimasi air.': 'You have explored how AI relates to electricity, emissions, and water. Test your understanding with three games: compare energy, choose an approach, and estimate water use.',
+  'Hitung estimasi emisi dari aktivitas AI.': 'Estimate emissions from AI activities.',
+  'Buku Panduan Kalkulator Hijau 2026': 'Green Calculator Guide 2026',
   'Pustaka penelitian': 'Research library',
   'Baca sumber di balik datanya.': 'Explore the research behind the data.',
   'Jelajahi jurnal, prosiding, laporan, dan panduan yang digunakan dalam materi edukasi serta perhitungan CarbsCulator.': 'Browse journal papers, proceedings, reports, and guides used in the lessons and CarbsCulator calculations.',
