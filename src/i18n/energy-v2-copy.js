@@ -1,4 +1,9 @@
 export const energyV2Chinese = {
+  'Negara lokasi pusat data': '数据中心所在国家',
+  'Kalikan dengan faktor emisi negara': '乘以所选国家的排放系数',
+  'Emisi (g CO₂e) = energi (Wh) ÷ 1.000 × CIF (g CO₂e/kWh). Untuk total emisi, gunakan total energi atau kalikan emisi per permintaan dengan jumlah permintaan.': '排放量（g CO₂e）= 能耗（Wh）÷ 1,000 × CIF（g CO₂e/kWh）。总排放量可使用总能耗计算，或将每次请求排放量乘以请求次数。',
+  'Sumber CIF negara:': '国家排放系数来源：',
+  '. Faktor tahunan negara merupakan estimasi intensitas listrik, bukan pengukuran pusat data tertentu.': '。国家年度系数是电力碳强度估算值，并非特定数据中心的实测值。',
   'Energi dan emisi karbon di balik setiap permintaan AI': '每次 AI 请求背后的能耗与碳排放',
   'Estimasi energi dan emisi karbon': '估算能耗与碳排放',
   'Hitung energi dan emisi': '计算能耗与碳排放',
@@ -57,6 +62,11 @@ export const energyV2Chinese = {
 };
 
 export const energyV2English = {
+  'Negara lokasi pusat data': 'Data center country',
+  'Kalikan dengan faktor emisi negara': 'Multiply by the country emission factor',
+  'Emisi (g CO₂e) = energi (Wh) ÷ 1.000 × CIF (g CO₂e/kWh). Untuk total emisi, gunakan total energi atau kalikan emisi per permintaan dengan jumlah permintaan.': 'Emissions (g CO₂e) = energy (Wh) ÷ 1,000 × CIF (g CO₂e/kWh). For total emissions, use total energy or multiply per-request emissions by the number of requests.',
+  'Sumber CIF negara:': 'Country CIF source:',
+  '. Faktor tahunan negara merupakan estimasi intensitas listrik, bukan pengukuran pusat data tertentu.': '. Annual national factors estimate electricity intensity and do not measure a specific data center.',
   'Energi dan emisi karbon di balik setiap permintaan AI': 'Energy and carbon emissions behind every AI request',
   'Estimasi energi dan emisi karbon': 'Estimate energy and carbon emission',
   'Hitung energi dan emisi': 'Calculate energy and carbon emissions',

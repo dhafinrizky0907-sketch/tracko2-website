@@ -1,4 +1,4 @@
-import { energyModels, calculateEnergy, requestCategories, indonesiaCifKgPerKwh } from '../science/v2/energy-calculation.js';
+import { energyModels, calculateEnergy, requestCategories, countryFactors, calculateCountryCarbon } from '../science/v2/energy-calculation.js';
 
 const providers = ['OpenAI', 'Anthropic', 'Google', 'DeepSeek', 'Meta', 'xAI', 'Moonshot AI'];
 const sourceUrls = {
@@ -10,6 +10,8 @@ const sourceUrls = {
 export default () => ({
   providers, categories: Object.entries(requestCategories).map(([id, tokens]) => ({ id, ...tokens })),
   provider: 'OpenAI', modelId: 'gpt-4o', category: 'short', requests: 1,
+  countryCode: 'IDN', countries: [...countryFactors].sort((a,b) => a.name.localeCompare(b.name)),
+  get carbon() { return this.result ? calculateCountryCarbon(this.result, this.countryCode) : null; },
   result: null, error: '', stage: -1, carbonStage: -1, playing: false, carbonPlaying: false, displayWh: 0, timer: null, carbonTimer: null, frame: null,
   get models() { return energyModels.filter(item => item.provider === this.provider); },
   get model() { return energyModels.find(item => item.id === this.modelId); },
@@ -39,11 +41,12 @@ export default () => ({
   },
   get carbonStages() {
     if (!this.result) return [];
-    const { perRequestWh, requests, carbonPerRequestKg, carbonTotalKg, carbonTotalG } = this.result;
+    const { perRequestWh, requests } = this.result;
+    const { country, carbonPerRequestG, carbonTotalG } = this.carbon;
     return [
       { label: 'Ubah energi per permintaan ke kWh', expression: 'Eₚ = ' + this.format(perRequestWh, 3) + ' ÷ 1.000 = ' + this.format(perRequestWh / 1000, 6) + ' kWh' },
-      { label: 'Kalikan dengan faktor emisi Indonesia', expression: 'Cₚ = ' + this.format(perRequestWh / 1000, 6) + ' × ' + this.format(indonesiaCifKgPerKwh, 2) + ' = ' + this.format(carbonPerRequestKg, 8) + ' kg CO₂e' },
-      { label: 'Kalikan dengan jumlah permintaan', expression: 'C = ' + this.format(carbonPerRequestKg, 8) + ' × ' + this.format(requests, 0) + ' = ' + this.format(carbonTotalKg, 8) + ' kg CO₂e' },
+      { label: 'Kalikan dengan faktor emisi negara', expression: 'Cₚ = ' + this.format(perRequestWh / 1000, 6) + ' × ' + this.format(country.cif, 2) + ' = ' + this.format(carbonPerRequestG, 6) + ' g CO₂e' },
+      { label: 'Kalikan dengan jumlah permintaan', expression: 'C = ' + this.format(carbonPerRequestG, 6) + ' × ' + this.format(requests, 0) + ' = ' + this.format(carbonTotalG, 6) + ' g CO₂e' },
       { label: 'Hasil emisi dalam gram', expression: 'C = ' + this.format(carbonTotalG, 4) + ' g CO₂e' }
     ];
   },
@@ -107,6 +110,6 @@ export default () => ({
     }, 1000);
   },
   stop() { clearInterval(this.timer); clearInterval(this.carbonTimer); cancelAnimationFrame(this.frame); this.playing = false; this.carbonPlaying = false; },
-  reset() { this.stop(); this.provider = 'OpenAI'; this.modelId = 'gpt-4o'; this.category = 'short'; this.requests = 1; this.result = null; this.error = ''; this.stage = -1; this.carbonStage = -1; this.displayWh = 0; },
+  reset() { this.stop(); this.provider = 'OpenAI'; this.modelId = 'gpt-4o'; this.category = 'short'; this.countryCode = 'IDN'; this.requests = 1; this.result = null; this.error = ''; this.stage = -1; this.carbonStage = -1; this.displayWh = 0; },
   destroy() { this.stop(); }
 });

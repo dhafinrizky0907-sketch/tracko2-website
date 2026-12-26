@@ -1,7 +1,15 @@
 import models from './energy-models.json' with { type: 'json' };
+import countries from './country-cif.json' with { type: 'json' };
 
 export const energyModels = models;
 export const indonesiaCifKgPerKwh = 0.79;
+export const countryFactors = countries;
+export function calculateCountryCarbon(result, code) {
+  const country = countries.find(item => item.code === code);
+  if (!country) throw new RangeError('Pilih negara dengan data CIF tersedia.');
+  return { country, carbonPerRequestG: result.perRequestWh / 1000 * country.cif,
+    carbonTotalG: result.totalKwh * country.cif };
+}
 export const requestCategories = {
   short: { input: 100, output: 300 },
   medium: { input: 1000, output: 1000 },
