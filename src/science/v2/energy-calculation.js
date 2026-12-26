@@ -1,6 +1,7 @@
 import models from './energy-models.json' with { type: 'json' };
 
 export const energyModels = models;
+export const indonesiaCifKgPerKwh = 0.79;
 export const requestCategories = {
   short: { input: 100, output: 300 },
   medium: { input: 1000, output: 1000 },
@@ -19,6 +20,9 @@ export function calculateEnergy({ modelId, category, requests }) {
     model, category, requests: count, perRequestWh,
     stdWh: model.std?.[category] ?? null,
     totalWh: perRequestWh * count,
-    totalKwh: perRequestWh * count / 1000
+    totalKwh: perRequestWh * count / 1000,
+    carbonPerRequestKg: perRequestWh / 1000 * indonesiaCifKgPerKwh,
+    carbonTotalKg: perRequestWh * count / 1000 * indonesiaCifKgPerKwh,
+    carbonTotalG: perRequestWh * count * indonesiaCifKgPerKwh
   };
 }

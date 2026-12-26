@@ -23,6 +23,7 @@
 .energy-metrics > div { display: grid; gap: .4rem; padding: .9rem; background: #fff; color: #103f35; border: 1px solid #d3dfce; border-radius: 12px; }
 .energy-metrics span { font-size: .82rem; color: #3c5c47; }
 .energy-v2 .energy-metrics strong { color: #103f35; font-size: clamp(1.1rem, 2vw, 1.35rem); font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.energy-metrics > div:last-child { grid-column: 1 / -1; border-color: #a8ceb1; background: #e8f4e8; }
 .energy-formula-section { margin-top: clamp(3rem, 6vw, 5rem); }
 .energy-formula { margin-block: 1rem; }
 .energy-formula-surface { min-height: 300px; padding: 3.5rem 2rem 2rem; }
@@ -34,6 +35,7 @@
 .energy-formula-frame { display: grid; justify-items: center; gap: .5rem; max-width: 100%; }
 .energy-formula-step { font-size: .82rem; color: #547356; font-weight: 600; }
 .energy-formula-equation { font-family: var(--display); font-size: clamp(1.55rem, 4vw, 3rem); font-weight: 500; line-height: 1.25; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.carbon-formula-section .energy-formula-equation { font-size: clamp(1.25rem, 3.3vw, 2.5rem); }
 .energy-formula-progress { display: flex; width: min(100%, 450px); gap: .5rem; margin: .45rem auto 0; }
 .energy-formula-progress span { flex: 1; height: 5px; background: #cfdfc9; border-radius: 99px; transition: background .3s, box-shadow .3s; }
 .energy-formula-progress span.active { background: #3c9068; box-shadow: 0 0 0 3px #3c906822; }

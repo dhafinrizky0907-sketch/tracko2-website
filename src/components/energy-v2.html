@@ -20,7 +20,7 @@
       <p class="stale-note" x-show="dirty" x-cloak>Input berubah. Hitung ulang untuk memperbarui hasil.</p>
       <div class="energy-empty" x-show="!result">Pilih model dan tekan hitung untuk melihat estimasi energi.</div>
       <div x-show="result" x-cloak>
-        <div class="energy-metrics"><div><span>Per permintaan</span><strong x-text="format(result?.perRequestWh ?? 0, 3) + ' Wh'"></strong></div><div><span>Total listrik</span><strong x-text="format(result?.totalKwh ?? 0, 6) + ' kWh'"></strong></div></div>
+        <div class="energy-metrics"><div><span>Per permintaan</span><strong x-text="format(result?.perRequestWh ?? 0, 3) + ' Wh'"></strong></div><div><span>Total listrik</span><strong x-text="format(result?.totalKwh ?? 0, 6) + ' kWh'"></strong></div><div><span>Estimasi emisi karbon</span><strong x-text="format(result?.carbonTotalG ?? 0, 4) + ' g CO₂e'"></strong></div></div>
         <div class="energy-comparison" x-show="result?.category !== 'published'"><h4>Perbandingan tiga panjang permintaan</h4><template x-for="item in comparison" :key="item.id"><div class="energy-bar-row"><span x-text="$t(item.id === 'short' ? 'Pendek' : item.id === 'medium' ? 'Menengah' : 'Panjang')"></span><div class="energy-bar-track"><i :style="{ width: item.width + '%' }"></i></div><strong x-text="item.value == null ? 'N/A' : format(item.value, 3) + ' Wh'"></strong></div></template></div>
         <details class="comparison-method energy-method"><summary>Metode perhitungan dan sumber</summary><p>Total energi (Wh) = jumlah permintaan × energi per permintaan (Wh). Total energi (kWh) = total energi (Wh) ÷ 1.000. Nilai Jegham sudah mencakup overhead fasilitas, sehingga PUE tidak dikalikan lagi.</p><dl><div><dt>Model</dt><dd x-text="result?.model.name"></dd></div><div><dt>Skenario token</dt><dd x-text="requestCategoriesLabel"></dd></div><div><dt>Sumber data</dt><dd x-text="sourceLabel"></dd></div><div x-show="result?.stdWh != null"><dt>Standar deviasi / permintaan</dt><dd x-text="format(result?.stdWh ?? 0, 3) + ' Wh'"></dd></div></dl><p>Estimasi ilmiah berdasarkan skenario penelitian, bukan pengukuran langsung dari permintaan Anda. Angka Google berlaku untuk median layanan Gemini Apps, bukan model Gemini tertentu.</p><a class="text-link" :href="sourceUrl" target="_blank" rel="noopener noreferrer">Buka publikasi sumber ↗</a></details>
       </div>
@@ -41,5 +41,22 @@
       </div>
     </div>
     <p class="small">E = jumlah permintaan × energi per permintaan. Nilai energi model berasal dari benchmark yang tercantum pada panel sumber.</p>
+  </section>
+  <section class="method-section method-equation energy-formula-section carbon-formula-section" id="rumus-karbon" aria-labelledby="carbon-formula-title">
+    <h2 id="carbon-formula-title">Rumus perhitungan emisi karbon</h2>
+    <div class="math-explorer energy-formula" :class="{ 'is-playing': carbonPlaying }">
+      <div class="math-surface energy-formula-surface">
+        <div class="math-playback-controls"><button class="math-play" type="button" @click="playCarbon" :disabled="!result || carbonPlaying" :aria-label="$t('Putar ulang animasi emisi')"><span aria-hidden="true">▶</span></button></div>
+        <span class="energy-formula-counter" x-show="result" x-text="carbonStage < 0 ? $t('Menunggu perhitungan energi') : format(carbonStage + 1, 0) + ' / 4'"></span>
+        <div class="energy-formula-stage" aria-live="polite" aria-atomic="true">
+          <div class="energy-formula-symbolic" x-show="!result || carbonStage < 0">C = E<sub>kWh</sub> × CIF</div>
+          <template x-for="(item, index) in carbonStages" :key="index"><div class="energy-formula-frame" x-show="carbonStage === index" x-transition:enter="energy-frame-enter" x-transition:enter-start="energy-frame-hidden" x-transition:enter-end="energy-frame-visible" x-transition:leave="energy-frame-leave" x-transition:leave-start="energy-frame-visible" x-transition:leave-end="energy-frame-hidden"><span class="energy-formula-step" x-text="$t(item.label)"></span><strong class="energy-formula-equation" x-text="item.expression"></strong></div></template>
+        </div>
+        <div class="energy-formula-progress" aria-hidden="true"><template x-for="index in 4" :key="index"><span :class="{ 'active': carbonStage >= index - 1 }"></span></template></div>
+        <p class="energy-formula-hint" x-text="result ? $t('Faktor emisi nasional Indonesia: 0,79 kg CO₂e/kWh.') : $t('Hitung energi di atas untuk melihat animasi emisi karbon.')"></p>
+      </div>
+    </div>
+    <p class="small">Energi per permintaan (Wh) dibagi 1.000 menjadi kWh, lalu dikalikan CIF 0,79 kg CO₂e/kWh. Hasil per permintaan dikalikan jumlah permintaan dan dikonversi menjadi gram.</p>
+    <p class="small">Faktor 0,79 kg CO₂e/kWh mengacu pada <a href="https://www.bi.go.id/id/fungsi-utama/stabilitas-sistem-keuangan/Keuangan-Hijau/Documents/Buku-Panduan-Hijau-2026-Update.pdf" target="_blank" rel="noopener noreferrer">Panduan Kalkulator Hijau Bank Indonesia (2026)</a>. Ini estimasi dengan faktor nasional, bukan pengukuran emisi aktual pusat data model yang dipilih.</p>
   </section>
 </section>

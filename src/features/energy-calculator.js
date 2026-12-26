@@ -1,4 +1,4 @@
-import { energyModels, calculateEnergy, requestCategories } from '../science/v2/energy-calculation.js';
+import { energyModels, calculateEnergy, requestCategories, indonesiaCifKgPerKwh } from '../science/v2/energy-calculation.js';
 
 const providers = ['OpenAI', 'Anthropic', 'Google', 'DeepSeek', 'Meta', 'xAI', 'Moonshot AI'];
 const sourceUrls = {
@@ -10,7 +10,7 @@ const sourceUrls = {
 export default () => ({
   providers, categories: Object.entries(requestCategories).map(([id, tokens]) => ({ id, ...tokens })),
   provider: 'OpenAI', modelId: 'gpt-4o', category: 'short', requests: 1,
-  result: null, error: '', stage: -1, playing: false, displayWh: 0, timer: null, frame: null,
+  result: null, error: '', stage: -1, carbonStage: -1, playing: false, carbonPlaying: false, displayWh: 0, timer: null, carbonTimer: null, frame: null,
   get models() { return energyModels.filter(item => item.provider === this.provider); },
   get model() { return energyModels.find(item => item.id === this.modelId); },
   get sourceUrl() { return sourceUrls[this.result?.model.source] ?? ''; },
@@ -37,6 +37,16 @@ export default () => ({
       { label: 'Konversi ke kWh', expression: 'E = ' + this.format(totalKwh, 6) + ' kWh' }
     ];
   },
+  get carbonStages() {
+    if (!this.result) return [];
+    const { perRequestWh, requests, carbonPerRequestKg, carbonTotalKg, carbonTotalG } = this.result;
+    return [
+      { label: 'Ubah energi per permintaan ke kWh', expression: 'Eₚ = ' + this.format(perRequestWh, 3) + ' ÷ 1.000 = ' + this.format(perRequestWh / 1000, 6) + ' kWh' },
+      { label: 'Kalikan dengan faktor emisi Indonesia', expression: 'Cₚ = ' + this.format(perRequestWh / 1000, 6) + ' × ' + this.format(indonesiaCifKgPerKwh, 2) + ' = ' + this.format(carbonPerRequestKg, 8) + ' kg CO₂e' },
+      { label: 'Kalikan dengan jumlah permintaan', expression: 'C = ' + this.format(carbonPerRequestKg, 8) + ' × ' + this.format(requests, 0) + ' = ' + this.format(carbonTotalKg, 8) + ' kg CO₂e' },
+      { label: 'Hasil emisi dalam gram', expression: 'C = ' + this.format(carbonTotalG, 4) + ' g CO₂e' }
+    ];
+  },
   get comparison() {
     if (!this.result) return [];
     const max = Math.max(...Object.values(this.result.model.energy).filter(Number.isFinite));
@@ -59,6 +69,7 @@ export default () => ({
       this.result = calculateEnergy({ modelId: this.modelId, category: this.category, requests: Number(this.requests) });
       this.error = '';
       this.displayWh = 0;
+      this.carbonStage = -1;
       this.play();
       this.$nextTick(() => this.$refs.formula?.scrollIntoView({ behavior: 'smooth', block: 'center' }));
     } catch (error) { this.error = error.message; }
@@ -66,14 +77,14 @@ export default () => ({
   play() {
     if (!this.result) return;
     this.stop();
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { this.stage = 3; this.displayWh = this.result.totalWh; return; }
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { this.stage = 3; this.carbonStage = 3; this.displayWh = this.result.totalWh; return; }
     this.playing = true;
     this.stage = 0;
     let next = 0;
     this.timer = setInterval(() => {
       next += 1;
       this.stage = next;
-      if (next === 3) { clearInterval(this.timer); this.timer = null; this.playing = false; }
+      if (next === 3) { clearInterval(this.timer); this.timer = null; this.playing = false; this.playCarbon(); }
     }, 1000);
     const start = performance.now();
     const animate = now => {
@@ -83,7 +94,19 @@ export default () => ({
     };
     this.frame = requestAnimationFrame(animate);
   },
-  stop() { clearInterval(this.timer); cancelAnimationFrame(this.frame); this.playing = false; },
-  reset() { this.stop(); this.provider = 'OpenAI'; this.modelId = 'gpt-4o'; this.category = 'short'; this.requests = 1; this.result = null; this.error = ''; this.stage = -1; this.displayWh = 0; },
+  playCarbon() {
+    if (!this.result) return;
+    clearInterval(this.carbonTimer);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { this.carbonStage = 3; return; }
+    this.carbonStage = 0;
+    this.carbonPlaying = true;
+    let next = 0;
+    this.carbonTimer = setInterval(() => {
+      this.carbonStage = ++next;
+      if (next === 3) { clearInterval(this.carbonTimer); this.carbonTimer = null; this.carbonPlaying = false; }
+    }, 1000);
+  },
+  stop() { clearInterval(this.timer); clearInterval(this.carbonTimer); cancelAnimationFrame(this.frame); this.playing = false; this.carbonPlaying = false; },
+  reset() { this.stop(); this.provider = 'OpenAI'; this.modelId = 'gpt-4o'; this.category = 'short'; this.requests = 1; this.result = null; this.error = ''; this.stage = -1; this.carbonStage = -1; this.displayWh = 0; },
   destroy() { this.stop(); }
 });

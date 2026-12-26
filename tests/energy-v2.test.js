@@ -7,6 +7,9 @@ test('GPT-4o short requests use the published per-query value', () => {
   assert.equal(result.perRequestWh, 0.423);
   assert.equal(result.totalWh, 42.3);
   assert.equal(result.totalKwh, 0.0423);
+  assert.equal(result.carbonPerRequestKg, 0.00033417);
+  assert.equal(result.carbonTotalKg, 0.033417);
+  assert.equal(result.carbonTotalG, 33.417);
 });
 
 test('unavailable scenario and invalid counts do not produce invented results', () => {
