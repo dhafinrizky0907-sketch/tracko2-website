@@ -1,8 +1,8 @@
 <section class="energy-v2" id="energi-ai" aria-labelledby="energy-v2-title" x-data="energyCalculator">
-  <div class="page-heading"><span class="pill">CarbsCulator V2</span><h2 id="energy-v2-title">Energi di balik setiap permintaan AI</h2><p>Pilih model dan panjang permintaan untuk memperkirakan kebutuhan listrik berdasarkan data penelitian.</p></div>
+  <div class="page-heading"><span class="pill">CarbsCulator V2</span><h2 id="energy-v2-title">Energi dan emisi karbon di balik setiap permintaan AI</h2><p>Pilih model dan panjang permintaan untuk memperkirakan kebutuhan listrik berdasarkan data penelitian.</p></div>
   <div class="calculator-layout calculator-full">
     <form class="calculator-form panel" @submit.prevent="calculate">
-      <div class="panel-heading"><h3>Hitung energi AI</h3><span class="pill">Wh / kWh</span></div>
+      <div class="panel-heading"><h3>Estimasi energi dan emisi karbon</h3><span class="pill">Wh / kWh / g CO₂e</span></div>
       <div class="energy-fields">
         <label>Penyedia AI<select x-model="provider" @change="chooseProvider"><template x-for="item in providers" :key="item"><option :value="item" x-text="item"></option></template></select></label>
         <label>Model AI<select x-model="modelId" @change="chooseModel"><template x-for="item in models" :key="item.id"><option :value="item.id" x-text="item.name"></option></template></select></label>
@@ -11,7 +11,7 @@
       </div>
       <p class="small">Kategori ditentukan oleh jumlah token input dan output, bukan jenis tugas AI.</p>
       <p class="form-error" role="alert" x-show="error" x-text="$t(error)" x-cloak></p>
-      <div class="form-actions"><button class="button" type="submit">Hitung energi <span aria-hidden="true">→</span></button><button class="button button-quiet" type="button" @click="reset">Atur ulang</button></div>
+      <div class="form-actions"><button class="button" type="submit">Hitung energi dan emisi <span aria-hidden="true">→</span></button><button class="button button-quiet" type="button" @click="reset">Atur ulang</button></div>
     </form>
     <section class="result-panel energy-result" x-ref="result" aria-labelledby="energy-result-title">
       <h3 id="energy-result-title">Hasil energi AI</h3>

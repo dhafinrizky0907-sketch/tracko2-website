@@ -1,4 +1,7 @@
 export const energyV2Chinese = {
+  'Energi dan emisi karbon di balik setiap permintaan AI': '每次 AI 请求背后的能耗与碳排放',
+  'Estimasi energi dan emisi karbon': '估算能耗与碳排放',
+  'Hitung energi dan emisi': '计算能耗与碳排放',
   'Energi di balik setiap permintaan AI': '每次 AI 请求背后的能源消耗',
   'Pilih model dan panjang permintaan untuk memperkirakan kebutuhan listrik berdasarkan data penelitian.': '选择模型和请求长度，根据研究数据估算用电量。',
   'Hitung energi AI': '估算 AI 能耗',
@@ -54,6 +57,9 @@ export const energyV2Chinese = {
 };
 
 export const energyV2English = {
+  'Energi dan emisi karbon di balik setiap permintaan AI': 'Energy and carbon emissions behind every AI request',
+  'Estimasi energi dan emisi karbon': 'Estimate energy and carbon emission',
+  'Hitung energi dan emisi': 'Calculate energy and carbon emissions',
   'Energi di balik setiap permintaan AI': 'The energy behind every AI request',
   'Pilih model dan panjang permintaan untuk memperkirakan kebutuhan listrik berdasarkan data penelitian.': 'Select a model and request length to estimate electricity use from research data.',
   'Hitung energi AI': 'Estimate AI energy',
