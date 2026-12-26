@@ -1,4 +1,6 @@
 export const editorialChinese = {
+  'Jelajahi dua cara menghitung perkiraan dampak penggunaan AI.': '用两种方式估算使用 AI 的影响。',
+  'Masukkan jumlah aktivitas AI untuk melihat perkiraan emisinya.': '输入 AI 活动次数，查看估算排放量。',
   'Setiap jawaban AI diproses di pusat data yang memakai listrik. Di sini kamu bisa melihat kaitannya dengan energi, air, dan emisi—berdasarkan sumber yang bisa dibaca sendiri.': '每个 AI 回答都由耗电的数据中心处理。在这里，你可以了解它与能源、用水和排放的关系，并亲自查阅资料来源。',
   'Mau mulai dari mana?': '想从哪里开始？',
   'Baca penjelasannya, coba hitung, atau belajar lewat permainan.': '阅读介绍、尝试计算，或通过游戏学习。',
@@ -10,6 +12,8 @@ export const editorialChinese = {
 };
 
 export const editorialEnglish = {
+  'Jelajahi dua cara menghitung perkiraan dampak penggunaan AI.': 'Explore two ways to estimate the impact of using AI.',
+  'Masukkan jumlah aktivitas AI untuk melihat perkiraan emisinya.': 'Enter your AI activity counts to see the estimated emissions.',
   'Setiap jawaban AI diproses di pusat data yang memakai listrik. Di sini kamu bisa melihat kaitannya dengan energi, air, dan emisi—berdasarkan sumber yang bisa dibaca sendiri.': 'Every AI response is processed in a data center that uses electricity. Here you can explore its links to energy, water, and emissions, with sources you can check yourself.',
   'Mau mulai dari mana?': 'Where would you like to start?',
   'Baca penjelasannya, coba hitung, atau belajar lewat permainan.': 'Read the explanations, try the calculator, or learn through a game.',

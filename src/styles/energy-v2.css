@@ -1,4 +1,7 @@
 .energy-v2 { padding-block: clamp(3rem, 7vw, 6rem) 2rem; scroll-margin-top: 6rem; }
+.interior-main > .energy-v2 { padding-top: 1.5rem; }
+.legacy-calculator { padding-block: clamp(3rem, 7vw, 6rem) 2rem; border-top: 1px solid #d7e3d1; }
+.legacy-calculator > .page-heading { max-width: 720px; margin-bottom: 2rem; }
 .energy-v2 .page-heading { max-width: 720px; margin-bottom: 2rem; }
 .energy-v2 .page-heading h2 { font-family: var(--display); font-size: clamp(2rem, 4.2vw, 3.5rem); line-height: 1.1; margin: .8rem 0; }
 .energy-v2 .calculator-form h3 { font-size: 1.4rem; margin: 0; }
