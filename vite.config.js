@@ -4,6 +4,7 @@ import { resolve, basename } from 'node:path';
 import { renderContent } from './src/build/content.js';
 import { loadingHead, loadingBody } from './src/build/loading.js';
 import { buildSharedMetadata } from './src/build/site-metadata.js';
+import { researchGallery } from './src/build/research-gallery.js';
 import scientificReferences from './src/science/scientific-references.json' with { type: 'json' };
 
 const routes = { index: 'home', home: 'home', kalkulator: 'calculator', 'kalkulator-edukasi': 'calculator', edukasi: 'education', referensi: 'references', game: 'game', android: 'android', login: 'login', dashboard: 'dashboard' };
@@ -33,7 +34,7 @@ export default defineConfig({
           if (stack.includes(name)) throw new Error(`Circular HTML fragment: ${[...stack, name].join(' -> ')}`);
           const fragment = fragments.has(name)
             ? readFileSync(resolve(import.meta.dirname, `src/components/${name}.html`), 'utf8')
-            : name === 'scientific-references' ? referenceList() : renderContent(name);
+            : name === 'scientific-references' ? referenceList() : name === 'research-gallery' ? researchGallery() : renderContent(name);
           // Only the education route continues to the next lesson; home keeps
           // the calculator action and both use the same cinematic fragment.
           const content = name === 'journey' && page === 'education'

@@ -1,5 +1,29 @@
 [
   {
+    "author": "Jegham et al.",
+    "year": 2025,
+    "type": "arXiv · preprint v5",
+    "title": "How Hungry is AI? Benchmarking Energy, Water, and Carbon Footprint of LLM Inference",
+    "url": "https://arxiv.org/html/2505.09598v5",
+    "relevance": "Data energi per model dan panjang permintaan untuk CarbsCulator V2"
+  },
+  {
+    "author": "Stanford HAI",
+    "year": 2026,
+    "type": "Laporan riset",
+    "title": "AI Index Report 2026 — Research and Development",
+    "url": "https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_1_research_development.pdf",
+    "relevance": "Data energi model tambahan untuk permintaan menengah"
+  },
+  {
+    "author": "Bank Indonesia",
+    "year": 2026,
+    "type": "Panduan resmi",
+    "title": "Buku Panduan Kalkulator Hijau 2026",
+    "url": "https://www.bi.go.id/id/fungsi-utama/stabilitas-sistem-keuangan/Keuangan-Hijau/Documents/Buku-Panduan-Hijau-2026-Update.pdf",
+    "relevance": "Faktor emisi listrik nasional Indonesia 0,79 kg CO₂e/kWh"
+  },
+  {
     "author": "Wilkins et al.",
     "year": 2024,
     "type": "HotCarbon · prosiding",
