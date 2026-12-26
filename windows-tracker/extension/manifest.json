@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "TraCkO₂ Windows",
+  "version": "1.1.0",
+  "description": "Mengirim sinyal tombol Kirim ke kalkulator TraCkO₂ di perangkat.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAs9eEy4dnyXQxtte2nJkGt1t0rIkBdwvZS+Tvz4lsDfF8+fzdDYJmAWW0Ym96hUPMo+QGvGPQ6gNHHRhOQXlSUvWpd1l9uhGto6vyfoqxnPYDyoHglOXkrril6uzFDFXGqwfJSWjEuLsgx/Wd/3VtyCKMQAqKkLwhKUNPeazCsvOeelh1U9EyiWRXphbM/Mu0T78w6DxdTLxWvs1OQa8TwvgklE1+HkBMHKUs/rItddpqtXIyinjeabPCC003yvPt0rRTjg5HdbOb5888MLxHmVyZhobkHJAIeRER3amspC7eiysorYANeTGYDK0n4vSQJzthA4AmX90QSLoV4wVXNQIDAQAB",
+  "action": { "default_title": "TraCkO₂ Windows" },
+  "permissions": ["nativeMessaging"],
+  "background": { "service_worker": "worker.js" },
+  "content_scripts": [{
+    "matches": ["https://chatgpt.com/*", "https://gemini.google.com/app*"],
+    "js": ["detector.js"]
+  }]
+}

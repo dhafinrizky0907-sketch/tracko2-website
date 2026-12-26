@@ -1,4 +1,8 @@
 export const androidMessages = {
+  'Pilih negara untuk skenario listrik. Versi uji dapat mencatat pengiriman yang dikenali di ChatGPT dan Gemini melalui ekstensi browser.': 'Choose a country for the electricity scenario. The preview can record recognized submissions in ChatGPT and Gemini through a browser extension.',
+  'Unduh versi uji Windows 1.1.0': 'Download Windows 1.1.0 preview',
+  'Ekstrak ZIP dan ikuti panduan README untuk menghubungkan ekstensi Chrome atau Edge.': 'Extract the ZIP and follow the README to connect the Chrome or Edge extension.',
+  'Unduh kalkulator manual 1.0.0': 'Download manual calculator 1.0.0',
   'TraCkO₂ untuk Windows': 'TraCkO₂ for Windows',
   'Hitung energi, emisi, dan air dari permintaan AI dengan CarbsCulator V2. Pilih model dan negara, lalu lihat hasilnya tanpa koneksi internet.': 'Estimate energy, emissions, and water use from AI requests with CarbsCulator V2. Choose a model and country to see results offline.',
   'Unduh untuk Windows': 'Download for Windows',

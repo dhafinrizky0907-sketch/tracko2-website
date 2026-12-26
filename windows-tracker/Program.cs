@@ -110,6 +110,9 @@ namespace TrackO2.Windows
         private readonly Label carbon = TextLabel("", 13);
         private readonly Label water = TextLabel("", 11);
         private readonly Label formula = TextLabel("", 10);
+        private readonly BrowserBridge bridge = BrowserBridge.ForCurrentUser();
+        private readonly Label activity = TextLabel("", 10);
+        private readonly Timer activityTimer = new Timer { Interval = 600 };
 
         public CalculatorWindow(Calculator calculator)
         {
@@ -118,8 +121,8 @@ namespace TrackO2.Windows
             Font = new Font("Segoe UI", 10);
             BackColor = Paper;
             ForeColor = Forest;
-            ClientSize = new Size(840, 470);
-            MinimumSize = new Size(680, 460);
+            ClientSize = new Size(890, 630);
+            MinimumSize = new Size(710, 570);
             StartPosition = FormStartPosition.CenterScreen;
             AutoScaleMode = AutoScaleMode.Font;
 
@@ -153,17 +156,59 @@ namespace TrackO2.Windows
                 results.Controls.Add(label);
             }
             results.Controls.Add(TextLabel("Sumber energi · CarbsCulator V2\r\nCIF · Ember melalui BizStats Dashboard", 10));
+            var enable = new Button { AutoSize = true, Text = "Pakai negara ini untuk pemantauan" };
+            var disable = new Button { AutoSize = true, Text = "Hentikan pemantauan" };
+            inputs.Controls.Add(enable);
+            inputs.Controls.Add(disable);
+            results.Controls.Add(TextLabel("Aktivitas browser", 14));
+            activity.MaximumSize = new Size(350, 0);
+            results.Controls.Add(activity);
 
             Populate(models, calculator.Models);
             Populate(countries, calculator.Countries);
             countries.SelectedItem = calculator.Countries.First(c => c.code == "IDN");
+            var savedCountry = calculator.Countries.FirstOrDefault(c => c.code == TryReadCountry());
+            if (savedCountry != null) countries.SelectedItem = savedCountry;
             models.SelectedItem = calculator.Models.First(m => m.id == "gpt-4o");
             UpdateCategories();
             models.SelectedIndexChanged += delegate { UpdateCategories(); UpdateEstimate(); };
             categories.SelectedIndexChanged += delegate { UpdateEstimate(); };
             countries.SelectedIndexChanged += delegate { UpdateEstimate(); };
             count.ValueChanged += delegate { UpdateEstimate(); };
+            enable.Click += delegate { UpdateMonitoring(((Country)countries.SelectedItem).code); };
+            disable.Click += delegate { UpdateMonitoring(null); };
+            activityTimer.Tick += delegate { UpdateActivity(); };
+            FormClosed += delegate { activityTimer.Dispose(); };
             UpdateEstimate();
+            UpdateActivity();
+            activityTimer.Start();
+        }
+
+        private string TryReadCountry()
+        {
+            try { return bridge.Read().Country; }
+            catch (IOException) { return null; }
+        }
+
+        private void UpdateMonitoring(string code)
+        {
+            try { bridge.SetCountry(code); UpdateActivity(); }
+            catch (IOException error) { MessageBox.Show(error.Message, "TraCkO₂"); }
+        }
+
+        private void UpdateActivity()
+        {
+            try
+            {
+                var state = bridge.Read();
+                var country = calculator.Countries.FirstOrDefault(c => c.code == state.Country);
+                string status = country == null ? "Pemantauan nonaktif" : "Negara pemantauan · " + country.name;
+                string text = status + "\r\n" + state.Count + " permintaan · " + Format(state.Grams) + " gCO₂e" +
+                    (String.IsNullOrEmpty(state.Latest) ? "" : "\r\nTerakhir · " + state.Latest) +
+                    "\r\nReferensi · GPT-4o pendek / median Gemini";
+                if (activity.Text != text) activity.Text = text;
+            }
+            catch (IOException) { }
         }
 
         private static TableLayoutPanel Panel()
@@ -233,7 +278,14 @@ namespace TrackO2.Windows
             try
             {
                 var calculator = new Calculator();
-                if (args.Length == 1 && args[0] == "--verify") return calculator.Verify() ? 0 : 1;
+                if (args.Length == 1 && args[0] == "--verify") return calculator.Verify() && BrowserBridge.Verify(calculator) ? 0 : 1;
+                if (args.Length >= 1 && args[0] == BrowserBridge.Origin)
+                {
+                    using (var input = Console.OpenStandardInput())
+                    using (var output = Console.OpenStandardOutput())
+                        BrowserBridge.ForCurrentUser().Process(calculator, input, output);
+                    return 0;
+                }
                 Application.EnableVisualStyles();
                 Application.SetCompatibleTextRenderingDefault(false);
                 Application.Run(new CalculatorWindow(calculator));
