@@ -7,7 +7,7 @@ import { buildSharedMetadata } from './src/build/site-metadata.js';
 import scientificReferences from './src/science/scientific-references.json' with { type: 'json' };
 
 const routes = { index: 'home', home: 'home', kalkulator: 'calculator', 'kalkulator-edukasi': 'calculator', edukasi: 'education', referensi: 'references', game: 'game', android: 'android', login: 'login', dashboard: 'dashboard' };
-const fragments = new Set(['header', 'footer', 'icons', 'calculator', 'calculator-trial', 'team', 'journey', 'education', 'education-preview', 'education-concepts', 'education-principles', 'formula', 'calculation-formula', 'hero-app-preview', 'app-phone-preview', 'home-hero', 'home-services', 'home-calculator', 'home-games', 'science', 'footprint']);
+const fragments = new Set(['header', 'footer', 'icons', 'calculator', 'energy-v2', 'calculator-trial', 'team', 'journey', 'education', 'education-preview', 'education-concepts', 'education-principles', 'formula', 'calculation-formula', 'hero-app-preview', 'app-phone-preview', 'home-hero', 'home-services', 'home-calculator', 'home-games', 'science', 'footprint']);
 const escapeHtml = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const referenceList = () => '<ol>' + scientificReferences.map(ref =>
   '<li><a href="' + escapeHtml(ref.url) + '">' + escapeHtml(ref.title) + '</a> · ' +
@@ -29,7 +29,7 @@ export default defineConfig({
           title: html.match(/<title>([^<]*)<\/title>/i)?.[1] ?? 'TraCkO2',
           description: html.match(/<meta name="description" content="([^"]*)"/i)?.[1] ?? ''
         });
-        const expand = (source, stack = []) => source.replace(/<!-- site:([a-z-]+) -->/g, (_, name) => {
+        const expand = (source, stack = []) => source.replace(/<!-- site:([a-z0-9-]+) -->/g, (_, name) => {
           if (stack.includes(name)) throw new Error(`Circular HTML fragment: ${[...stack, name].join(' -> ')}`);
           const fragment = fragments.has(name)
             ? readFileSync(resolve(import.meta.dirname, `src/components/${name}.html`), 'utf8')

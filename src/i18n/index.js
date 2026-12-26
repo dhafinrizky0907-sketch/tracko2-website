@@ -1,17 +1,18 @@
 import { translations } from './catalogue.js';
 import { educationChinese, footprintEnglish } from './education-chinese.js';
 import { chineseCatalogue } from './chinese-catalogue.js';
+import { energyV2Chinese, energyV2English } from './energy-v2-copy.js';
 
 export const languageKey = 'tracko2-language';
 const supported = locale => ['id', 'en', 'zh-CN'].includes(locale);
 const normalize = text => text.trim().replace(/\s+/g, ' ');
-const english = key => footprintEnglish[key] ?? translations.get(key);
-const hasTranslation = key => Object.hasOwn(educationChinese, key) || Object.hasOwn(chineseCatalogue, key) || english(key) !== undefined;
+const english = key => energyV2English[key] ?? footprintEnglish[key] ?? translations.get(key);
+const hasTranslation = key => Object.hasOwn(energyV2Chinese, key) || Object.hasOwn(educationChinese, key) || Object.hasOwn(chineseCatalogue, key) || english(key) !== undefined;
 
 export function translate(text, locale = 'id', values = {}) {
   const source = String(text ?? '');
   const key = normalize(source);
-  const translated = locale === 'zh-CN' ? (educationChinese[key] ?? chineseCatalogue[key] ?? english(key) ?? source)
+  const translated = locale === 'zh-CN' ? (energyV2Chinese[key] ?? educationChinese[key] ?? chineseCatalogue[key] ?? english(key) ?? source)
     : locale === 'en' ? (english(key) ?? source) : source;
   return translated.replace(/\{(\w+)\}/g, (match, key) => Object.hasOwn(values, key) ? String(values[key]) : match);
 }

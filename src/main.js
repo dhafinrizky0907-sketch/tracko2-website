@@ -16,6 +16,7 @@ import './styles/footer.css';
 import './styles/no-separators.css';
 import './styles/account.css';
 import './styles/ui-polish.css';
+import './styles/energy-v2.css';
 import Alpine from 'alpinejs';
 import calculator from './features/calculator.js';
 import teamProfiles from './features/team.js';
@@ -30,6 +31,7 @@ import { createI18n } from './i18n/index.js';
 import { initPageMotion } from './features/page-motion.js';
 import { accountStore } from './services/account.js';
 import { loginForm, activityDashboard } from './features/account.js';
+import energyCalculator from './features/energy-calculator.js';
 
 let languageStorage;
 try { languageStorage = window.localStorage; } catch { /* Storage may be disabled by the browser. */ }
@@ -48,6 +50,7 @@ Alpine.data('learningGame', game);
 Alpine.data('footprintSimulation', footprintSimulation);
 Alpine.data('loginForm', loginForm);
 Alpine.data('activityDashboard', activityDashboard);
+Alpine.data('energyCalculator', energyCalculator);
 document.documentElement.classList.add('js-ready');
 Alpine.start();
 // Alpine has applied bindings and the imported CSS is available before reveal.

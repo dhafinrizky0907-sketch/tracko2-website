@@ -1,0 +1,43 @@
+.energy-v2 { padding-block: clamp(3rem, 7vw, 6rem) 2rem; scroll-margin-top: 6rem; }
+.energy-v2 .page-heading { max-width: 720px; margin-bottom: 2rem; }
+.energy-v2 .page-heading h2 { font-family: var(--display); font-size: clamp(2rem, 4.2vw, 3.5rem); line-height: 1.1; margin: .8rem 0; }
+.energy-v2 .calculator-form h3 { font-size: 1.4rem; margin: 0; }
+.energy-fields { display: grid; gap: 1.2rem; margin-block: 1.7rem; }
+.energy-fields > label { display: grid; gap: .5rem; font-weight: 600; }
+.energy-fields select, .energy-fields input[type=number] { width: 100%; border: 1px solid #c8d9c6; border-radius: 10px; padding: .85rem 1rem; color: var(--forest); background: #fff; font: inherit; }
+.energy-fields fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.energy-fields legend { font-weight: 600; margin-bottom: .65rem; }
+.energy-category-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; }
+.energy-category { display: grid; align-content: start; gap: .3rem; min-height: 100px; padding: .85rem; border: 1px solid #cbdac8; border-radius: 12px; background: #f7faf6; cursor: pointer; transition: border-color .2s, background .2s, transform .2s; }
+.energy-category:hover:not(.unavailable) { transform: translateY(-2px); border-color: #6d9b71; }
+.energy-category.selected { border-color: #246b50; background: #e7f4e2; box-shadow: inset 0 0 0 1px #246b50; }
+.energy-category.unavailable { opacity: .5; cursor: not-allowed; }
+.energy-category input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.energy-category:focus-within { outline: 2px solid #246b50; outline-offset: 2px; }
+.energy-category small { line-height: 1.4; color: #526a56; }
+.energy-category em { font-size: .75rem; font-style: normal; }
+.energy-v2 .result-panel { min-width: 0; }
+.energy-v2 .result-total strong { font-size: clamp(2.8rem, 5vw, 4rem); overflow-wrap: anywhere; }
+.energy-empty { margin-top: 2rem; color: #536c57; }
+.energy-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; margin-block: 1.4rem; }
+.energy-metrics > div { display: grid; gap: .4rem; padding: .9rem; background: #fff; border: 1px solid #d3dfce; border-radius: 12px; }
+.energy-metrics span { font-size: .82rem; color: #526a56; }
+.energy-metrics strong { font-size: clamp(1rem, 2vw, 1.35rem); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.energy-math { min-height: 145px; padding: 1rem; border-radius: 12px; }
+.energy-math-top { display: flex; align-items: center; justify-content: space-between; font-weight: 600; }
+.energy-equation { font-family: var(--display); font-size: clamp(1.25rem, 2.3vw, 1.8rem); min-height: 2.6rem; margin-top: .55rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.energy-progress { display: flex; gap: .4rem; margin: .6rem 0; }
+.energy-progress span { flex: 1; height: 4px; background: #cbdac8; border-radius: 99px; transition: background .25s; }
+.energy-progress span.active { background: #246b50; }
+.energy-math p { margin: 0; color: #526a56; }
+.energy-comparison { margin-block: 1.5rem; }
+.energy-comparison h4 { margin-bottom: 1rem; }
+.energy-bar-row { display: grid; grid-template-columns: 5rem minmax(0, 1fr) 5.5rem; align-items: center; gap: .6rem; margin-block: .65rem; font-size: .83rem; }
+.energy-bar-row strong { text-align: right; font-variant-numeric: tabular-nums; }
+.energy-bar-track { height: 8px; overflow: hidden; background: #d2e2cd; border-radius: 99px; }
+.energy-bar-track i { display: block; height: 100%; background: #438e71; border-radius: inherit; transition: width .6s ease; }
+.energy-method dl { display: grid; gap: .6rem; }
+.energy-method dl div { display: flex; justify-content: space-between; gap: .8rem; border-bottom: 1px solid #d3dfce; padding-bottom: .5rem; }
+.energy-method dd { margin: 0; text-align: right; }
+@media (max-width: 650px) { .energy-category-grid { grid-template-columns: 1fr; } .energy-category { min-height: 0; } .energy-bar-row { grid-template-columns: 4.5rem minmax(0, 1fr) 5rem; } }
+@media (prefers-reduced-motion: reduce) { .energy-category, .energy-bar-track i, .energy-progress span { transition: none; } }

@@ -1,0 +1,30 @@
+<section class="energy-v2" id="energi-ai" aria-labelledby="energy-v2-title" x-data="energyCalculator">
+  <div class="page-heading"><span class="pill">CarbsCulator V2</span><h2 id="energy-v2-title">Energi di balik setiap permintaan AI</h2><p>Pilih model dan panjang permintaan untuk memperkirakan kebutuhan listrik berdasarkan data penelitian.</p></div>
+  <div class="calculator-layout calculator-full">
+    <form class="calculator-form panel" @submit.prevent="calculate">
+      <div class="panel-heading"><h3>Hitung energi AI</h3><span class="pill">Wh / kWh</span></div>
+      <div class="energy-fields">
+        <label>Penyedia AI<select x-model="provider" @change="chooseProvider"><template x-for="item in providers" :key="item"><option :value="item" x-text="item"></option></template></select></label>
+        <label>Model AI<select x-model="modelId" @change="chooseModel"><template x-for="item in models" :key="item.id"><option :value="item.id" x-text="item.name"></option></template></select></label>
+        <fieldset><legend>Panjang permintaan</legend><div class="energy-category-grid"><template x-for="item in categories.filter(item => item.id === 'published' ? provider === 'Google' : provider !== 'Google')" :key="item.id"><label class="energy-category" :class="{ 'selected': category === item.id, 'unavailable': model?.energy[item.id] == null }"><input type="radio" name="energy-category" :value="item.id" x-model="category" :disabled="model?.energy[item.id] == null"><strong x-text="$t(item.id === 'short' ? 'Pendek' : item.id === 'medium' ? 'Menengah' : item.id === 'long' ? 'Panjang' : 'Referensi terbitan')"></strong><small x-text="item.id === 'published' ? $t('Median prompt teks Gemini Apps, Mei 2025') : item.input.toLocaleString() + ' ' + $t('token input') + ' · ' + item.output.toLocaleString() + ' ' + $t('token output')"></small><em x-show="model?.energy[item.id] == null">N/A</em></label></template></div></fieldset>
+        <label>Jumlah permintaan<input type="number" x-model.number="requests" min="1" max="100000000" step="1" required inputmode="numeric"></label>
+      </div>
+      <p class="small">Kategori ditentukan oleh jumlah token input dan output, bukan jenis tugas AI.</p>
+      <p class="form-error" role="alert" x-show="error" x-text="$t(error)" x-cloak></p>
+      <div class="form-actions"><button class="button" type="submit">Hitung energi <span aria-hidden="true">→</span></button><button class="button button-quiet" type="button" @click="reset">Atur ulang</button></div>
+    </form>
+    <section class="result-panel energy-result" x-ref="result" aria-labelledby="energy-result-title">
+      <h3 id="energy-result-title">Hasil energi AI</h3>
+      <div class="result-total"><strong aria-hidden="true" x-text="format(displayWh, 3)">0</strong><span>Wh</span></div>
+      <p class="result-caption" x-show="result" x-text="result ? $t('{count} permintaan · {model}', { count: format(result.requests, 0), model: result.model.name }) : ''" x-cloak></p>
+      <p class="stale-note" x-show="dirty" x-cloak>Input berubah. Hitung ulang untuk memperbarui hasil.</p>
+      <div class="energy-empty" x-show="!result">Pilih model dan tekan hitung untuk melihat estimasi energi.</div>
+      <div x-show="result" x-cloak>
+        <div class="energy-metrics"><div><span>Per permintaan</span><strong x-text="format(result?.perRequestWh ?? 0, 3) + ' Wh'"></strong></div><div><span>Total listrik</span><strong x-text="format(result?.totalKwh ?? 0, 6) + ' kWh'"></strong></div></div>
+        <div class="math-surface energy-math" aria-live="polite"><div class="energy-math-top"><span>Animasi rumus</span><button class="math-play" type="button" @click="play" :disabled="playing" :aria-label="$t('Putar ulang animasi')">↻</button></div><div class="energy-equation" x-text="stages[stage]?.expression ?? ''"></div><div class="energy-progress" aria-hidden="true"><template x-for="(item,index) in stages" :key="index"><span :class="{ 'active': index <= stage }"></span></template></div><p x-text="$t(stages[stage]?.label ?? '')"></p></div>
+        <div class="energy-comparison" x-show="result?.category !== 'published'"><h4>Perbandingan tiga panjang permintaan</h4><template x-for="item in comparison" :key="item.id"><div class="energy-bar-row"><span x-text="$t(item.id === 'short' ? 'Pendek' : item.id === 'medium' ? 'Menengah' : 'Panjang')"></span><div class="energy-bar-track"><i :style="{ width: item.width + '%' }"></i></div><strong x-text="item.value == null ? 'N/A' : format(item.value, 3) + ' Wh'"></strong></div></template></div>
+        <details class="comparison-method energy-method"><summary>Metode perhitungan dan sumber</summary><p>Total energi (Wh) = jumlah permintaan × energi per permintaan (Wh). Total energi (kWh) = total energi (Wh) ÷ 1.000. Nilai Jegham sudah mencakup overhead fasilitas, sehingga PUE tidak dikalikan lagi.</p><dl><div><dt>Model</dt><dd x-text="result?.model.name"></dd></div><div><dt>Skenario token</dt><dd x-text="requestCategoriesLabel"></dd></div><div><dt>Sumber data</dt><dd x-text="sourceLabel"></dd></div><div x-show="result?.stdWh != null"><dt>Standar deviasi / permintaan</dt><dd x-text="format(result?.stdWh ?? 0, 3) + ' Wh'"></dd></div></dl><p>Estimasi ilmiah berdasarkan skenario penelitian, bukan pengukuran langsung dari permintaan Anda. Angka Google berlaku untuk median layanan Gemini Apps, bukan model Gemini tertentu.</p><a class="text-link" :href="sourceUrl" target="_blank" rel="noopener noreferrer">Buka publikasi sumber ↗</a></details>
+      </div>
+    </section>
+  </div>
+</section>
