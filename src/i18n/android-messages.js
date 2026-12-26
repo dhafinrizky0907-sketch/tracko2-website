@@ -1,5 +1,12 @@
 export const androidMessages = {
+  'TraCkO₂ untuk Windows': 'TraCkO₂ for Windows',
+  'Hitung energi, emisi, dan air dari permintaan AI dengan CarbsCulator V2. Pilih model dan negara, lalu lihat hasilnya tanpa koneksi internet.': 'Estimate energy, emissions, and water use from AI requests with CarbsCulator V2. Choose a model and country to see results offline.',
+  'Unduh untuk Windows': 'Download for Windows',
+  'Versi 1.0.0 · EXE portabel · Kalkulator manual': 'Version 1.0.0 · Portable EXE · Manual calculator',
+  'EXE belum ditandatangani secara digital. Jika unduhan dibatasi, kamu bisa memakai kalkulator di browser.': 'The EXE is unsigned. If downloads are restricted, you can use the calculator in your browser.',
+  'Buka kalkulator di browser': 'Open the calculator in your browser',
   'Versi 0.6.0 · Android 8.0+ · Debug APK': 'Version 0.6.0 · Android 8.0+ · Debug APK',
+  'Versi 0.7.0 · Android 8.0+ · Debug APK': 'Version 0.7.0 · Android 8.0+ · Debug APK',
   'Pilih model, panjang dan jumlah permintaan, serta negara pusat data di CarbsCulator V2. Energi dikonversi ke kWh lalu dikalikan CIF negara dalam g CO₂e/kWh. Hasilnya merupakan estimasi berdasarkan data penelitian.': 'Select the model, request length and count, and data center country in CarbsCulator V2. Energy is converted to kWh and multiplied by the country CIF in g CO₂e/kWh. Results are research-based estimates.',
   'App': 'App',
   'Lihat aplikasi TraCkO₂': 'Explore the TraCkO₂ app',
