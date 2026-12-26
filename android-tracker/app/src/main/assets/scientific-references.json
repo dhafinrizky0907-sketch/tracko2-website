@@ -1,0 +1,11 @@
+{
+  "energy": "https://arxiv.org/html/2505.09598v5",
+  "dataset": "https://github.com/Nidhal-Jegham/HowHungryisAIDashboard",
+  "cif": "https://ember-energy.org/data/yearly-electricity-data/",
+  "cifVisualization": "https://www.bizstats-dashboard.com/en/macro/ranking/electricity_carbon_intensity/2025/",
+  "carbon": "https://ghgprotocol.org/scope-2-guidance",
+  "water": "https://arxiv.org/abs/2304.03271",
+  "additionalEnergy": "https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_1_research_development.pdf",
+  "cifVersion": "2025 snapshot from BizStats, Ember lifecycle generation intensity, gCO2e/kWh",
+  "energyBoundary": "Jegham Table 4 facility energy includes PUE. Other sources use published service estimates; boundaries may differ."
+}

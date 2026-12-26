@@ -1,0 +1,5 @@
+{
+  "azure": { "name": "Microsoft Azure", "pue": 1.12, "wueOnsite": 0.30, "wueOffsite": 4.35, "carbonIntensity": 350 },
+  "aws": { "name": "AWS", "pue": 1.14, "wueOnsite": 0.18, "wueOffsite": 5.11, "carbonIntensity": 287 },
+  "deepseek": { "name": "DeepSeek Native", "pue": 1.27, "wueOnsite": 1.20, "wueOffsite": 6.016, "carbonIntensity": 600 }
+}

@@ -1,632 +1,1142 @@
 [
   {
-    "code": "UZB",
-    "name": "Uzbekistan",
-    "cif": 996.5,
-    "year": 2025
-  },
-  {
-    "code": "XKX",
-    "name": "Kosovo",
-    "cif": 903.4,
-    "year": 2025
-  },
-  {
-    "code": "KAZ",
-    "name": "Kazakhstan",
-    "cif": 811.6,
-    "year": 2025
-  },
-  {
-    "code": "MNG",
-    "name": "Mongolia",
-    "cif": 798.2,
-    "year": 2025
-  },
-  {
-    "code": "IDN",
-    "name": "Indonesia",
-    "cif": 705.3,
-    "year": 2025
-  },
-  {
-    "code": "ZAF",
-    "name": "South Africa",
-    "cif": 698.9,
-    "year": 2025
-  },
-  {
-    "code": "SRB",
-    "name": "Serbia",
-    "cif": 693.4,
-    "year": 2025
-  },
-  {
-    "code": "BGD",
-    "name": "Bangladesh",
-    "cif": 690.3,
-    "year": 2025
-  },
-  {
-    "code": "SAU",
-    "name": "Saudi Arabia",
-    "cif": 675.6,
-    "year": 2025
-  },
-  {
-    "code": "IND",
-    "name": "India",
-    "cif": 665.7,
-    "year": 2025
-  },
-  {
-    "code": "IRN",
-    "name": "Iran",
-    "cif": 655.6,
-    "year": 2025
-  },
-  {
-    "code": "PRI",
-    "name": "Puerto Rico",
-    "cif": 641.7,
-    "year": 2025
-  },
-  {
-    "code": "KWT",
-    "name": "Kuwait",
-    "cif": 634.5,
-    "year": 2025
-  },
-  {
-    "code": "TWN",
-    "name": "Taiwan",
-    "cif": 633.6,
-    "year": 2025
-  },
-  {
-    "code": "AZE",
-    "name": "Azerbaijan",
-    "cif": 630.6,
-    "year": 2025
-  },
-  {
-    "code": "MYS",
-    "name": "Malaysia",
-    "cif": 601.3,
-    "year": 2025
-  },
-  {
-    "code": "POL",
-    "name": "Poland",
-    "cif": 590.8,
-    "year": 2025
-  },
-  {
-    "code": "MAR",
-    "name": "Morocco",
-    "cif": 577.0,
-    "year": 2025
-  },
-  {
-    "code": "BIH",
-    "name": "Bosnia and Herzegovina",
-    "cif": 569.3,
-    "year": 2025
-  },
-  {
-    "code": "PHL",
-    "name": "Philippines",
-    "cif": 569.1,
-    "year": 2025
-  },
-  {
-    "code": "EGY",
-    "name": "Egypt",
-    "cif": 558.9,
-    "year": 2025
-  },
-  {
-    "code": "TUN",
-    "name": "Tunisia",
-    "cif": 544.5,
-    "year": 2025
-  },
-  {
-    "code": "CHN",
-    "name": "China",
-    "cif": 528.3,
-    "year": 2025
-  },
-  {
-    "code": "THA",
-    "name": "Thailand",
-    "cif": 525.9,
-    "year": 2025
-  },
-  {
-    "code": "AUS",
-    "name": "Australia",
-    "cif": 518.0,
-    "year": 2025
-  },
-  {
-    "code": "DOM",
-    "name": "Dominican Republic",
-    "cif": 509.5,
-    "year": 2025
-  },
-  {
-    "code": "OMN",
-    "name": "Oman",
-    "cif": 506.1,
-    "year": 2025
-  },
-  {
-    "code": "CYP",
-    "name": "Cyprus",
-    "cif": 505.2,
-    "year": 2025
-  },
-  {
-    "code": "KHM",
-    "name": "Cambodia",
-    "cif": 498.8,
-    "year": 2025
-  },
-  {
-    "code": "SGP",
-    "name": "Singapore",
-    "cif": 497.0,
-    "year": 2025
-  },
-  {
-    "code": "ISR",
-    "name": "Israel",
-    "cif": 492.9,
-    "year": 2025
-  },
-  {
-    "code": "MLT",
-    "name": "Malta",
-    "cif": 483.4,
-    "year": 2025
-  },
-  {
-    "code": "MEX",
-    "name": "Mexico",
-    "cif": 481.4,
-    "year": 2025
-  },
-  {
-    "code": "BOL",
-    "name": "Bolivia",
-    "cif": 481.3,
-    "year": 2025
-  },
-  {
-    "code": "TUR",
-    "name": "Türkiye (Turkey)",
-    "cif": 475.8,
-    "year": 2025
-  },
-  {
-    "code": "JPN",
-    "name": "Japan",
-    "cif": 473.7,
-    "year": 2025
-  },
-  {
-    "code": "ARE",
-    "name": "United Arab Emirates",
-    "cif": 469.7,
-    "year": 2025
-  },
-  {
-    "code": "MKD",
-    "name": "North Macedonia",
-    "cif": 467.3,
-    "year": 2025
-  },
-  {
-    "code": "VNM",
-    "name": "Vietnam",
-    "cif": 458.9,
-    "year": 2025
-  },
-  {
-    "code": "MDA",
-    "name": "Moldova",
-    "cif": 455.5,
-    "year": 2025
-  },
-  {
-    "code": "RUS",
-    "name": "Russia",
-    "cif": 446.9,
-    "year": 2025
-  },
-  {
-    "code": "NGA",
-    "name": "Nigeria",
-    "cif": 424.7,
-    "year": 2025
-  },
-  {
-    "code": "KOR",
-    "name": "South Korea",
-    "cif": 417.7,
-    "year": 2025
-  },
-  {
-    "code": "CZE",
-    "name": "Czech Republic",
-    "cif": 400.8,
-    "year": 2025
-  },
-  {
-    "code": "USA",
-    "name": "United States",
-    "cif": 384.4,
-    "year": 2025
-  },
-  {
-    "code": "LKA",
-    "name": "Sri Lanka",
-    "cif": 352.2,
-    "year": 2025
+    "code": "ALB",
+    "iso2": "AL",
+    "name": "Albania",
+    "cif": 26.3,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
   },
   {
     "code": "ARG",
+    "iso2": "AR",
     "name": "Argentina",
     "cif": 344.9,
-    "year": 2025
-  },
-  {
-    "code": "DEU",
-    "name": "Germany",
-    "cif": 334.1,
-    "year": 2025
-  },
-  {
-    "code": "GRC",
-    "name": "Greece",
-    "cif": 324.7,
-    "year": 2025
-  },
-  {
-    "code": "EST",
-    "name": "Estonia",
-    "cif": 318.6,
-    "year": 2025
-  },
-  {
-    "code": "BLR",
-    "name": "Belarus",
-    "cif": 314.4,
-    "year": 2025
-  },
-  {
-    "code": "PAK",
-    "name": "Pakistan",
-    "cif": 308.8,
-    "year": 2025
-  },
-  {
-    "code": "CHL",
-    "name": "Chile",
-    "cif": 290.6,
-    "year": 2025
-  },
-  {
-    "code": "ITA",
-    "name": "Italy",
-    "cif": 284.9,
-    "year": 2025
-  },
-  {
-    "code": "BGR",
-    "name": "Bulgaria",
-    "cif": 275.3,
-    "year": 2025
-  },
-  {
-    "code": "MNE",
-    "name": "Montenegro",
-    "cif": 274.9,
-    "year": 2025
-  },
-  {
-    "code": "IRL",
-    "name": "Ireland",
-    "cif": 261.4,
-    "year": 2025
-  },
-  {
-    "code": "ROU",
-    "name": "Romania",
-    "cif": 259.2,
-    "year": 2025
-  },
-  {
-    "code": "NLD",
-    "name": "Netherlands",
-    "cif": 253.6,
-    "year": 2025
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
   },
   {
     "code": "ARM",
+    "iso2": "AM",
     "name": "Armenia",
     "cif": 241.9,
-    "year": 2025
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
   },
   {
-    "code": "PER",
-    "name": "Peru",
-    "cif": 235.4,
-    "year": 2025
-  },
-  {
-    "code": "GBR",
-    "name": "United Kingdom",
-    "cif": 218.0,
-    "year": 2025
-  },
-  {
-    "code": "CAN",
-    "name": "Canada",
-    "cif": 191.6,
-    "year": 2025
-  },
-  {
-    "code": "COL",
-    "name": "Colombia",
-    "cif": 184.8,
-    "year": 2025
-  },
-  {
-    "code": "SVN",
-    "name": "Slovenia",
-    "cif": 182.9,
-    "year": 2025
-  },
-  {
-    "code": "HUN",
-    "name": "Hungary",
-    "cif": 162.0,
-    "year": 2025
-  },
-  {
-    "code": "HRV",
-    "name": "Croatia",
-    "cif": 158.5,
-    "year": 2025
-  },
-  {
-    "code": "ECU",
-    "name": "Ecuador",
-    "cif": 158.0,
-    "year": 2025
-  },
-  {
-    "code": "ESP",
-    "name": "Spain",
-    "cif": 154.1,
-    "year": 2025
-  },
-  {
-    "code": "BEL",
-    "name": "Belgium",
-    "cif": 151.3,
-    "year": 2025
-  },
-  {
-    "code": "GEO",
-    "name": "Georgia",
-    "cif": 141.8,
-    "year": 2025
-  },
-  {
-    "code": "LTU",
-    "name": "Lithuania",
-    "cif": 138.1,
-    "year": 2025
-  },
-  {
-    "code": "LVA",
-    "name": "Latvia",
-    "cif": 134.9,
-    "year": 2025
-  },
-  {
-    "code": "PRT",
-    "name": "Portugal",
-    "cif": 127.8,
-    "year": 2025
+    "code": "AUS",
+    "iso2": "AU",
+    "name": "Australia",
+    "cif": 518.0,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
   },
   {
     "code": "AUT",
+    "iso2": "AT",
     "name": "Austria",
     "cif": 116.6,
-    "year": 2025
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
   },
   {
-    "code": "DNK",
-    "name": "Denmark",
-    "cif": 112.0,
-    "year": 2025
+    "code": "AZE",
+    "iso2": "AZ",
+    "name": "Azerbaijan",
+    "cif": 630.6,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
   },
   {
-    "code": "LUX",
-    "name": "Luxembourg",
-    "cif": 111.2,
-    "year": 2025
+    "code": "BGD",
+    "iso2": "BD",
+    "name": "Bangladesh",
+    "cif": 690.3,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "BLR",
+    "iso2": "BY",
+    "name": "Belarus",
+    "cif": 314.4,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "BEL",
+    "iso2": "BE",
+    "name": "Belgium",
+    "cif": 151.3,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "BOL",
+    "iso2": "BO",
+    "name": "Bolivia",
+    "cif": 481.3,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "BIH",
+    "iso2": "BA",
+    "name": "Bosnia Herzegovina",
+    "cif": 569.3,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
   },
   {
     "code": "BRA",
+    "iso2": "BR",
     "name": "Brazil",
     "cif": 109.2,
-    "year": 2025
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
   },
   {
-    "code": "NZL",
-    "name": "New Zealand",
-    "cif": 96.2,
-    "year": 2025
+    "code": "BGR",
+    "iso2": "BG",
+    "name": "Bulgaria",
+    "cif": 275.3,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
   },
   {
-    "code": "SVK",
-    "name": "Slovakia",
-    "cif": 95.3,
-    "year": 2025
+    "code": "KHM",
+    "iso2": "KH",
+    "name": "Cambodia",
+    "cif": 498.8,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "CAN",
+    "iso2": "CA",
+    "name": "Canada",
+    "cif": 191.6,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "CHL",
+    "iso2": "CL",
+    "name": "Chile",
+    "cif": 290.6,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "CHN",
+    "iso2": "CN",
+    "name": "China",
+    "cif": 528.3,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "COL",
+    "iso2": "CO",
+    "name": "Colombia",
+    "cif": 184.8,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "CRI",
+    "iso2": "CR",
+    "name": "Costa Rica",
+    "cif": 24.6,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "HRV",
+    "iso2": "HR",
+    "name": "Croatia",
+    "cif": 158.5,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "CYP",
+    "iso2": "CY",
+    "name": "Cyprus",
+    "cif": 505.2,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "CZE",
+    "iso2": "CZ",
+    "name": "Czechia",
+    "cif": 400.8,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "DNK",
+    "iso2": "DK",
+    "name": "Denmark",
+    "cif": 112.0,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "DOM",
+    "iso2": "DO",
+    "name": "Dominican Republic",
+    "cif": 509.5,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "ECU",
+    "iso2": "EC",
+    "name": "Ecuador",
+    "cif": 158.0,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "EGY",
+    "iso2": "EG",
+    "name": "Egypt",
+    "cif": 558.9,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
   },
   {
     "code": "SLV",
+    "iso2": "SV",
     "name": "El Salvador",
     "cif": 95.1,
-    "year": 2025
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "EST",
+    "iso2": "EE",
+    "name": "Estonia",
+    "cif": 318.6,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "ETH",
+    "iso2": "ET",
+    "name": "Ethiopia",
+    "cif": 23.5,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "FIN",
+    "iso2": "FI",
+    "name": "Finland",
+    "cif": 58.8,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "FRA",
+    "iso2": "FR",
+    "name": "France",
+    "cif": 41.2,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "GEO",
+    "iso2": "GE",
+    "name": "Georgia",
+    "cif": 141.8,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "DEU",
+    "iso2": "DE",
+    "name": "Germany",
+    "cif": 334.1,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "GRC",
+    "iso2": "GR",
+    "name": "Greece",
+    "cif": 324.7,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "HUN",
+    "iso2": "HU",
+    "name": "Hungary",
+    "cif": 162.0,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "ISL",
+    "iso2": "IS",
+    "name": "Iceland",
+    "cif": 27.8,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "IND",
+    "iso2": "IN",
+    "name": "India",
+    "cif": 665.7,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "IDN",
+    "iso2": "ID",
+    "name": "Indonesia",
+    "cif": 705.3,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "IRN",
+    "iso2": "IR",
+    "name": "Iran",
+    "cif": 655.6,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "IRL",
+    "iso2": "IE",
+    "name": "Ireland",
+    "cif": 261.4,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "ISR",
+    "iso2": "IL",
+    "name": "Israel",
+    "cif": 492.9,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "ITA",
+    "iso2": "IT",
+    "name": "Italy",
+    "cif": 284.9,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "JPN",
+    "iso2": "JP",
+    "name": "Japan",
+    "cif": 473.7,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "KAZ",
+    "iso2": "KZ",
+    "name": "Kazakhstan",
+    "cif": 811.6,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
   },
   {
     "code": "KEN",
+    "iso2": "KE",
     "name": "Kenya",
     "cif": 91.9,
-    "year": 2025
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
   },
   {
-    "code": "URY",
-    "name": "Uruguay",
-    "cif": 79.8,
-    "year": 2025
+    "code": "XKX",
+    "iso2": "",
+    "name": "Kosovo",
+    "cif": 903.4,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "KWT",
+    "iso2": "KW",
+    "name": "Kuwait",
+    "cif": 634.5,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
   },
   {
     "code": "KGZ",
+    "iso2": "KG",
     "name": "Kyrgyzstan",
     "cif": 79.7,
-    "year": 2025
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "LVA",
+    "iso2": "LV",
+    "name": "Latvia",
+    "cif": 134.9,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "LTU",
+    "iso2": "LT",
+    "name": "Lithuania",
+    "cif": 138.1,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "LUX",
+    "iso2": "LU",
+    "name": "Luxembourg",
+    "cif": 111.2,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "MYS",
+    "iso2": "MY",
+    "name": "Malaysia",
+    "cif": 601.3,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "MLT",
+    "iso2": "MT",
+    "name": "Malta",
+    "cif": 483.4,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "MEX",
+    "iso2": "MX",
+    "name": "Mexico",
+    "cif": 481.4,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "MDA",
+    "iso2": "MD",
+    "name": "Moldova",
+    "cif": 455.5,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "MNG",
+    "iso2": "MN",
+    "name": "Mongolia",
+    "cif": 798.2,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "MNE",
+    "iso2": "ME",
+    "name": "Montenegro",
+    "cif": 274.9,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "MAR",
+    "iso2": "MA",
+    "name": "Morocco",
+    "cif": 577.0,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "NLD",
+    "iso2": "NL",
+    "name": "Netherlands",
+    "cif": 253.6,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "NZL",
+    "iso2": "NZ",
+    "name": "New Zealand",
+    "cif": 96.2,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "NGA",
+    "iso2": "NG",
+    "name": "Nigeria",
+    "cif": 424.7,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "MKD",
+    "iso2": "MK",
+    "name": "North Macedonia",
+    "cif": 467.3,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "NOR",
+    "iso2": "NO",
+    "name": "Norway",
+    "cif": 28.1,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "OMN",
+    "iso2": "OM",
+    "name": "Oman",
+    "cif": 506.1,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "PAK",
+    "iso2": "PK",
+    "name": "Pakistan",
+    "cif": 308.8,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "PRY",
+    "iso2": "PY",
+    "name": "Paraguay",
+    "cif": 24.8,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "PER",
+    "iso2": "PE",
+    "name": "Peru",
+    "cif": 235.4,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "POL",
+    "iso2": "PL",
+    "name": "Poland",
+    "cif": 590.8,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "PRT",
+    "iso2": "PT",
+    "name": "Portugal",
+    "cif": 127.8,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "PRI",
+    "iso2": "PR",
+    "name": "Puerto Rico",
+    "cif": 641.7,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "ROU",
+    "iso2": "RO",
+    "name": "Romania",
+    "cif": 259.2,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "RUS",
+    "iso2": "RU",
+    "name": "Russia",
+    "cif": 446.9,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "SAU",
+    "iso2": "SA",
+    "name": "Saudi Arabia",
+    "cif": 675.6,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "SRB",
+    "iso2": "RS",
+    "name": "Serbia",
+    "cif": 693.4,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "SGP",
+    "iso2": "SG",
+    "name": "Singapore",
+    "cif": 497.0,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "SVK",
+    "iso2": "SK",
+    "name": "Slovakia",
+    "cif": 95.3,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "SVN",
+    "iso2": "SI",
+    "name": "Slovenia",
+    "cif": 182.9,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "ZAF",
+    "iso2": "ZA",
+    "name": "South Africa",
+    "cif": 698.9,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "KOR",
+    "iso2": "KR",
+    "name": "South Korea",
+    "cif": 417.7,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "ESP",
+    "iso2": "ES",
+    "name": "Spain",
+    "cif": 154.1,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "LKA",
+    "iso2": "LK",
+    "name": "Sri Lanka",
+    "cif": 352.2,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "SWE",
+    "iso2": "SE",
+    "name": "Sweden",
+    "cif": 35.6,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "CHE",
+    "iso2": "CH",
+    "name": "Switzerland",
+    "cif": 39.0,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
+  },
+  {
+    "code": "TWN",
+    "iso2": "TW",
+    "name": "Taiwan (China)",
+    "cif": 633.6,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
   },
   {
     "code": "TJK",
+    "iso2": "TJ",
     "name": "Tajikistan",
     "cif": 72.6,
-    "year": 2025
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
   },
   {
-    "code": "FIN",
-    "name": "Finland",
-    "cif": 58.8,
-    "year": 2025
+    "code": "THA",
+    "iso2": "TH",
+    "name": "Thailand",
+    "cif": 525.9,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
   },
   {
-    "code": "FRA",
-    "name": "France",
-    "cif": 41.2,
-    "year": 2025
+    "code": "PHL",
+    "iso2": "PH",
+    "name": "The Philippines",
+    "cif": 569.1,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
   },
   {
-    "code": "CHE",
-    "name": "Switzerland",
-    "cif": 39.0,
-    "year": 2025
+    "code": "TUN",
+    "iso2": "TN",
+    "name": "Tunisia",
+    "cif": 544.5,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
   },
   {
-    "code": "SWE",
-    "name": "Sweden",
-    "cif": 35.6,
-    "year": 2025
+    "code": "TUR",
+    "iso2": "TR",
+    "name": "Türkiye",
+    "cif": 475.8,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
   },
   {
-    "code": "NOR",
-    "name": "Norway",
-    "cif": 28.1,
-    "year": 2025
+    "code": "ARE",
+    "iso2": "AE",
+    "name": "United Arab Emirates",
+    "cif": 469.7,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
   },
   {
-    "code": "ISL",
-    "name": "Iceland",
-    "cif": 27.8,
-    "year": 2025
+    "code": "GBR",
+    "iso2": "GB",
+    "name": "United Kingdom",
+    "cif": 218.0,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
   },
   {
-    "code": "ALB",
-    "name": "Albania",
-    "cif": 26.3,
-    "year": 2025
+    "code": "USA",
+    "iso2": "US",
+    "name": "United States",
+    "cif": 384.4,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
   },
   {
-    "code": "PRY",
-    "name": "Paraguay",
-    "cif": 24.8,
-    "year": 2025
+    "code": "URY",
+    "iso2": "UY",
+    "name": "Uruguay",
+    "cif": 79.8,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
   },
   {
-    "code": "CRI",
-    "name": "Costa Rica",
-    "cif": 24.6,
-    "year": 2025
+    "code": "UZB",
+    "iso2": "UZ",
+    "name": "Uzbekistan",
+    "cif": 996.5,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
   },
   {
-    "code": "ETH",
-    "name": "Ethiopia",
-    "cif": 23.5,
-    "year": 2025
-  },
-  {
-    "code": "ETH",
-    "name": "Ethiopia",
-    "cif": 23.5,
-    "year": 2025
-  },
-  {
-    "code": "CRI",
-    "name": "Costa Rica",
-    "cif": 24.6,
-    "year": 2025
-  },
-  {
-    "code": "PRY",
-    "name": "Paraguay",
-    "cif": 24.8,
-    "year": 2025
-  },
-  {
-    "code": "ALB",
-    "name": "Albania",
-    "cif": 26.3,
-    "year": 2025
-  },
-  {
-    "code": "ISL",
-    "name": "Iceland",
-    "cif": 27.8,
-    "year": 2025
-  },
-  {
-    "code": "NOR",
-    "name": "Norway",
-    "cif": 28.1,
-    "year": 2025
-  },
-  {
-    "code": "SWE",
-    "name": "Sweden",
-    "cif": 35.6,
-    "year": 2025
-  },
-  {
-    "code": "CHE",
-    "name": "Switzerland",
-    "cif": 39.0,
-    "year": 2025
-  },
-  {
-    "code": "FRA",
-    "name": "France",
-    "cif": 41.2,
-    "year": 2025
-  },
-  {
-    "code": "FIN",
-    "name": "Finland",
-    "cif": 58.8,
-    "year": 2025
+    "code": "VNM",
+    "iso2": "VN",
+    "name": "Viet Nam",
+    "cif": 458.9,
+    "year": 2025,
+    "unit": "gCO2e/kWh",
+    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+    "version": "Ember yearly global CSV, 2026-12 snapshot",
+    "methodology": "Total generation emissions intensity",
+    "boundary": "Electricity generation as reported by Ember"
   }
 ]
